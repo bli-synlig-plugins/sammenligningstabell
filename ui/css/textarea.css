@@ -1,0 +1,81 @@
+/* wpui textarea@1.1.0 */
+/*
+ * Beat forms.css. textarea is (0,0,1); textarea:focus is (0,1,1).
+ * textarea.smtui-textarea under .smtui-admin is (0,2,1); focus is (0,3,1).
+ */
+
+.smtui-admin textarea.smtui-textarea {
+	appearance: none;
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+	height: auto;
+	min-height: 96px;
+	margin: 0;
+	padding: 8px 12px;
+	border: 1px solid var(--smtui-input);
+	border-radius: var(--smtui-radius-control);
+	background: var(--smtui-card);
+	background-color: var(--smtui-card);
+	box-shadow: none;
+	color: var(--smtui-foreground);
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 400;
+	line-height: 20px;
+	vertical-align: top;
+	outline: none;
+	resize: vertical;
+	overflow: auto;
+	transition: border-color 120ms ease, outline-color 120ms ease;
+}
+
+.smtui-admin textarea.smtui-textarea::placeholder {
+	color: var(--smtui-muted-foreground);
+	opacity: 1;
+}
+
+.smtui-admin textarea.smtui-textarea:hover {
+	border-color: var(--smtui-input-hover);
+}
+
+.smtui-admin textarea.smtui-textarea:focus,
+.smtui-admin textarea.smtui-textarea:focus-visible {
+	border-color: var(--smtui-primary);
+	background: var(--smtui-card);
+	background-color: var(--smtui-card);
+	box-shadow: none;
+	outline: 2px solid var(--smtui-ring);
+	outline-offset: 2px;
+}
+
+.smtui-admin textarea.smtui-textarea[aria-invalid="true"],
+.smtui-admin textarea.smtui-textarea[aria-invalid="true"]:hover,
+.smtui-admin textarea.smtui-textarea[aria-invalid="true"]:focus,
+.smtui-admin textarea.smtui-textarea[aria-invalid="true"]:focus-visible {
+	border-color: var(--smtui-destructive);
+	outline-color: var(--smtui-destructive);
+}
+
+.smtui-admin textarea.smtui-textarea:disabled {
+	background: var(--smtui-background);
+	background-color: var(--smtui-background);
+	color: var(--smtui-disabled-fg);
+	cursor: not-allowed;
+	resize: none;
+}
+
+@media (forced-colors: active) {
+	.smtui-admin textarea.smtui-textarea {
+		border: 1px solid ButtonText;
+		background: Canvas;
+		color: CanvasText;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.smtui-admin textarea.smtui-textarea {
+		transition: none;
+	}
+}

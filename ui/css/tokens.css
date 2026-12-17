@@ -1,0 +1,102 @@
+/* wpui core@1.7.0 */
+/* kodekassa-ui tokens. Scoped so they never leak into WordPress. */
+
+.smtui-admin,
+body.smtui-screen-editor {
+	--smtui-background: #f3f4f7;
+	--smtui-card: #ffffff;
+	--smtui-foreground: #161a23;
+	--smtui-muted-foreground: #6a7183;
+	/* Text on the gray page background. muted-foreground is 4.44:1 there and stays on white only. */
+	--smtui-subtle-foreground: #525868;
+	--smtui-border: #e2e5ec;
+	--smtui-input: #858c9b;
+	--smtui-input-hover: #5c6370;
+	--smtui-primary: #3341f5;
+	--smtui-primary-hover: #2733d4;
+	--smtui-primary-foreground: #ffffff;
+	--smtui-accent: #eceeff;
+	--smtui-accent-border: #c9cdfd;
+	--smtui-muted: #f8f9fb;
+	--smtui-muted-hover: #eaecf1;
+	--smtui-success: #12805c;
+	--smtui-success-soft: #eff8f4;
+	--smtui-destructive: #c42b2b;
+	--smtui-destructive-hover: #a32121;
+	--smtui-destructive-soft: #fdeded;
+	--smtui-warning: #9a5800;
+	--smtui-warning-soft: #fff4df;
+	--smtui-warning-border: #e8b04a;
+	--smtui-inverse: #2a303d;
+	--smtui-inverse-border: #3d4455;
+	--smtui-inverse-bar: #161a23;
+	--smtui-disabled-fg: #a1a7b4;
+	--smtui-track: #dde0e7;
+	--smtui-switch-off: #858c9b;
+	--smtui-ring: var(--smtui-primary);
+	--smtui-ring-inverse: #ffffff;
+	--smtui-radius-card: 12px;
+	--smtui-radius-control: 9px;
+	--smtui-radius-pill: 99px;
+	--smtui-space-1: 4px;
+	--smtui-space-2: 8px;
+	--smtui-space-3: 12px;
+	--smtui-space-4: 16px;
+	--smtui-space-5: 20px;
+	--smtui-space-6: 22px;
+	--smtui-shadow-thumb: 0 1px 2px #161a2333;
+	--smtui-shadow-lift: 0 2px 8px #161a2314;
+	--smtui-shadow-pop: 0 8px 24px #161a231f;
+	--smtui-shadow-bar: 0 12px 32px #161a2347;
+	--smtui-h-sm: 30px;
+	--smtui-h-md: 36px;
+	--smtui-h-icon: 28px;
+	--smtui-duration-fast: 120ms;
+	--smtui-duration: 180ms;
+	--smtui-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+	--smtui-z-save: 100000;
+	--smtui-z-toast: 100001;
+	--smtui-z-dialog: 100002;
+	--smtui-adminbar-h: 32px;
+	--smtui-sticky-top: calc(var(--smtui-adminbar-h) + 14px);
+	--smtui-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	--smtui-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	--smtui-text-h1-size: 23px;
+	--smtui-text-h1-line: 30px;
+	--smtui-text-h2-size: 17px;
+	--smtui-text-h2-line: 24px;
+	--smtui-text-h3-size: 14px;
+	--smtui-text-h3-line: 20px;
+	--smtui-text-label-size: 13px;
+	--smtui-text-label-line: 20px;
+	--smtui-text-body-size: 13px;
+	--smtui-text-body-line: 20px;
+	--smtui-text-muted-size: 12px;
+	--smtui-text-muted-line: 18px;
+	--smtui-text-small-size: 11px;
+	--smtui-text-small-line: 16px;
+	color: var(--smtui-foreground);
+	font-family: var(--smtui-font);
+	font-size: var(--smtui-text-body-size);
+	line-height: var(--smtui-text-body-line);
+}
+
+/* WordPress admin bar is 46px tall at max-width 782px (verified in 6.0 and 7.2). */
+@media (max-width: 782px) {
+	.smtui-admin,
+	body.smtui-screen-editor {
+		--smtui-adminbar-h: 46px;
+	}
+}
+
+/*
+ * At max-width 600px, #wpadminbar is position:absolute and scrolls away
+ * (verified in wp-includes/css/admin-bar.css, WordPress 6.0 and 7.2).
+ * Sticky offsets use 0. The bar still covers the top 46px until the page scrolls.
+ */
+@media (max-width: 600px) {
+	.smtui-admin,
+	body.smtui-screen-editor {
+		--smtui-adminbar-h: 0px;
+	}
+}

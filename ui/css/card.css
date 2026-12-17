@@ -1,0 +1,65 @@
+/* wpui card@1.2.0 */
+.smtui-admin .smtui-card {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	margin: 0;
+	padding: 20px 22px;
+	border: 1px solid var(--smtui-border);
+	border-radius: var(--smtui-radius-card);
+	background: var(--smtui-card);
+	box-shadow: none;
+	color: var(--smtui-foreground);
+}
+
+.smtui-admin .smtui-card__header {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: var(--smtui-space-3);
+}
+
+.smtui-admin .smtui-card__heading {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+/* #poststuff: wp-admin/css/edit.css styles `#poststuff h2` at (1,0,1) on post.php. */
+.smtui-admin .smtui-card__title,
+#poststuff .smtui-card__title {
+	margin: 0;
+	padding: 0;
+	color: var(--smtui-foreground);
+	font-size: var(--smtui-text-h2-size);
+	font-weight: 600;
+	line-height: var(--smtui-text-h2-line);
+}
+
+.smtui-admin .smtui-card__description {
+	margin: 0;
+	color: var(--smtui-muted-foreground);
+	font-size: var(--smtui-text-body-size);
+	font-weight: 400;
+	line-height: var(--smtui-text-body-line);
+}
+
+.smtui-admin .smtui-card__content {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.smtui-admin .smtui-card__footer {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: var(--smtui-space-2);
+}
+
+@media (max-width: 782px) {
+	.smtui-admin .smtui-card {
+		padding: 16px;
+	}
+}

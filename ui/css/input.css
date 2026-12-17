@@ -1,0 +1,75 @@
+/* wpui input@1.1.0 */
+/* Beat forms.css: input[type=text] is (0,1,1); focus is (0,2,1). */
+
+.smtui-admin .smtui-input {
+	appearance: none;
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+	height: var(--smtui-h-md);
+	min-height: var(--smtui-h-md);
+	margin: 0;
+	padding: 0 12px;
+	border: 1px solid var(--smtui-input);
+	border-radius: var(--smtui-radius-control);
+	background: var(--smtui-card);
+	background-color: var(--smtui-card);
+	box-shadow: none;
+	color: var(--smtui-foreground);
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 400;
+	line-height: 20px;
+	vertical-align: middle;
+	outline: none;
+	transition: border-color 120ms ease, outline-color 120ms ease;
+}
+
+.smtui-admin .smtui-input::placeholder {
+	color: var(--smtui-muted-foreground);
+	opacity: 1;
+}
+
+.smtui-admin .smtui-input:hover {
+	border-color: var(--smtui-input-hover);
+}
+
+.smtui-admin input.smtui-input:focus,
+.smtui-admin input.smtui-input:focus-visible {
+	border-color: var(--smtui-primary);
+	background: var(--smtui-card);
+	background-color: var(--smtui-card);
+	box-shadow: none;
+	outline: 2px solid var(--smtui-ring);
+	outline-offset: 2px;
+}
+
+.smtui-admin .smtui-input[aria-invalid="true"],
+.smtui-admin .smtui-input[aria-invalid="true"]:hover,
+.smtui-admin .smtui-input[aria-invalid="true"]:focus,
+.smtui-admin .smtui-input[aria-invalid="true"]:focus-visible {
+	border-color: var(--smtui-destructive);
+	outline-color: var(--smtui-destructive);
+}
+
+.smtui-admin .smtui-input:disabled {
+	background: var(--smtui-background);
+	background-color: var(--smtui-background);
+	color: var(--smtui-disabled-fg);
+	cursor: not-allowed;
+}
+
+@media (forced-colors: active) {
+	.smtui-admin .smtui-input {
+		border: 1px solid ButtonText;
+		background: Canvas;
+		color: CanvasText;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.smtui-admin .smtui-input {
+		transition: none;
+	}
+}

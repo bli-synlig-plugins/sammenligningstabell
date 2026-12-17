@@ -1,0 +1,68 @@
+/* wpui toggle-group@1.2.0 */
+.smtui-admin fieldset.smtui-toggle {
+	display: inline-flex;
+	align-items: stretch;
+	margin: 0;
+	padding: 2px;
+	border: 1px solid var(--smtui-input);
+	border-radius: var(--smtui-radius-control);
+	background: var(--smtui-card);
+	min-inline-size: 0;
+	max-width: 100%;
+}
+
+.smtui-admin .smtui-toggle__item {
+	position: relative;
+	display: inline-flex;
+	margin: 0;
+	cursor: pointer;
+}
+
+.smtui-admin input.smtui-toggle__input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	opacity: 0;
+	overflow: hidden;
+}
+
+.smtui-admin .smtui-toggle__label {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 30px;
+	padding: 0 12px;
+	border-radius: 7px;
+	color: var(--smtui-foreground);
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 20px;
+	white-space: nowrap;
+}
+
+.smtui-admin .smtui-toggle__item:has(.smtui-toggle__input:checked) .smtui-toggle__label {
+	background: var(--smtui-primary);
+	color: var(--smtui-primary-foreground);
+}
+
+.smtui-admin .smtui-toggle__input:focus-visible + .smtui-toggle__label {
+	outline: 2px solid var(--smtui-ring);
+	outline-offset: 2px;
+}
+
+.smtui-admin .smtui-toggle__input:disabled + .smtui-toggle__label {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+.smtui-admin .smtui-toggle__item:focus-within {
+	position: relative;
+	z-index: 1;
+}
+
+.smtui-admin .smtui-toggle__label {
+	transition: background-color var(--smtui-duration-fast, 120ms) ease, color var(--smtui-duration-fast, 120ms) ease;
+}

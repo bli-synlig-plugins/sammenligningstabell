@@ -1,1 +1,68 @@
-# sammenligningstabell
+# Sammenligningstabell
+
+WordPress-plugin for sammenligningstabeller (forsikring m.m.) med nivåkolonner, utvidbare rader, horisontal scroll på smale skjermer, shortcode og Flatsome UX Builder-element.
+
+**Versjon:** 1.0.0 · **Forfatter:** Benjamin Pedersen
+
+## Krav
+
+- WordPress 6.4+
+- PHP 8.1+
+- Flatsome 3.18+ (kun for UX Builder-elementet)
+
+Shortcode og admin fungerer uten Flatsome.
+
+## Installasjon
+
+1. Last ned release-zip, eller legg mappen `sammenligningstabell` i `wp-content/plugins/`.
+2. Aktiver **Sammenligningstabell** under Plugins.
+
+## Admin (engelsk)
+
+Menypunktet **Comparison tables** bruker komponenter fra [kodekassa-ui](https://ui.kodekassa.no).
+
+- Sidebar med alle tabeller, **New table**, og **Settings**.
+- **Levels**: kolonnene i tabellen, med rekkefølge og valgfritt Lucide-ikon over navnet.
+- **Rows**: etikett, forklaring med rik tekst (fet, kursiv, liste, lenke) og en verdi per nivå:
+  Check, Cross, Add-on, Text/price eller Empty. Prikkene i radhodet viser status og kan klikkes for å bytte.
+- **Duplicate table**, **Delete table** og en shortcode-boks.
+- **Settings**: farger (standardverdier fra watercircles.se), tekst for tillegg og tomme celler, skjermlesertekst for check/cross, antall synlige kolonner på mobil og desktop, og hjørneavrunding.
+
+## Frontend
+
+- Fast første kolonne (rad-label) og nivåkolonner med fast bredde, slik at neste kolonne titter fram.
+- Scroll-snap, fade på høyre kant og pilknapper ved nivåhodene. Knappene vises bare når tabellen kan scrolles.
+- Ingen kortvisning. Labels brytes ikke midt i ord.
+- Forklaringen under en rad er like bred som det synlige området og står stille mens tabellen scroller.
+
+### Shortcode
+
+```
+[sammenligningstabell id="12"]
+[sammenligningstabell id="12" class="min-klasse"]
+```
+
+### UX Builder
+
+Elementet **Comparison table** ligger under Content. Velg tabell fra listen.
+
+## Utvikling
+
+Admin-komponentene ligger i `ui/` og er kopiert inn med `wpui` (prefiks `smtui`, tekstdomene `sammenligningstabell`, registeret v1.5.0). Oppdater med:
+
+```bash
+npx @kodekassa/ui diff
+npx @kodekassa/ui update --to vX.Y.Z
+```
+
+Struktur:
+
+```
+sammenligningstabell.php        Plugin-header og oppstart
+includes/class-smt-*.php        Plugin, repository, settings, admin, frontend, UX Builder, ikoner
+assets/admin.{css,js}           Cellemeny, statusprikker, rik tekst
+assets/frontend.{css,js}        Tabell, scroll og utvidbare rader
+ui/                             kodekassa-ui (generert, rediger ikke for hånd)
+```
+
+Lucide-ikonene i `includes/class-smt-icons.php` er under ISC-lisens, se `includes/LICENSE-lucide`.

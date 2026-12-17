@@ -1,0 +1,51 @@
+/* wpui alert@1.1.0 */
+.smtui-admin .smtui-alert {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	margin: 0;
+	padding: 12px 14px;
+	border: 1px solid var(--smtui-accent-border);
+	border-radius: var(--smtui-radius-control);
+	background: var(--smtui-accent);
+	color: var(--smtui-foreground);
+}
+
+.smtui-admin .smtui-alert[data-variant="success"] {
+	border-color: transparent;
+	background: var(--smtui-success-soft);
+	color: var(--smtui-success);
+}
+
+.smtui-admin .smtui-alert[data-variant="warning"] {
+	border-color: var(--smtui-warning-border);
+	background: var(--smtui-warning-soft);
+	color: var(--smtui-warning);
+}
+
+.smtui-admin .smtui-alert[data-variant="destructive"] {
+	border-color: transparent;
+	background: var(--smtui-destructive-soft);
+	color: var(--smtui-destructive);
+}
+
+.smtui-admin .smtui-alert__icon {
+	display: inline-flex;
+	margin-top: 2px;
+}
+
+.smtui-admin .smtui-alert__title,
+.smtui-admin .smtui-alert__description {
+	margin: 0;
+	font-size: 13px;
+	line-height: 20px;
+}
+
+.smtui-admin .smtui-alert__title {
+	font-weight: 600;
+}
+
+.smtui-admin .smtui-alert[data-variant="info"] .smtui-alert__title,
+.smtui-admin .smtui-alert[data-variant="info"] .smtui-alert__description {
+	color: var(--smtui-foreground);
+}

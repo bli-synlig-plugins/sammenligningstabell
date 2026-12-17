@@ -1,0 +1,164 @@
+<?php
+/**
+ * Front end: the [sammenligningstabell] shortcode.
+ *
+ * @package Sammenligningstabell
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+class SMT_Frontend {
+
+	public static function init(): void {
+		add_shortcode( 'sammenligningstabell', array( __CLASS__, 'shortcode' ) );
+		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'register_assets' ) );
+	}
+
+	public static function register_assets(): void {
+		wp_register_style( 'smt-frontend', SMT_PLUGIN_URL . 'assets/frontend.css', array(), SMT_VERSION );
+		wp_register_script( 'smt-frontend', SMT_PLUGIN_URL . 'assets/frontend.js', array(), SMT_VERSION, true );
+	}
+
+	/**
+	 * @param array|string $atts Shortcode attributes: id, class.
+	 */
+	public static function shortcode( $atts ): string {
+		$atts = shortcode_atts(
+			array(
+				'id'    => '',
+				'class' => '',
+			),
+			is_array( $atts ) ? $atts : array(),
+			'sammenligningstabell'
+		);
+		return self::render( (int) $atts['id'], (string) $atts['class'] );
+	}
+
+	private static function style_vars( array $s, int $levels ): string {
+		$map = array(
+			'--smt-primary'     => $s['color_primary'],
+			'--smt-header-text' => $s['color_header_text'],
+			'--smt-check'       => $s['color_check'],
+			'--smt-cross'       => $s['color_cross'],
+			'--smt-addon'       => $s['color_addon'],
+			'--smt-value'       => $s['color_value'],
+			'--smt-text'        => $s['color_text'],
+			'--smt-label-bg'    => $s['color_label_bg'],
+			'--smt-cell-bg'     => $s['color_cell_bg'],
+			'--smt-gap'         => $s['color_border'],
+			'--smt-line'        => $s['color_line'],
+			'--smt-radius'      => (int) $s['radius'] . 'px',
+			'--smt-n'           => (string) $levels,
+		);
+		foreach ( array( 'm' => 'visible_mobile', 'd' => 'visible_desktop' ) as $suffix => $key ) {
+			$vis                          = (int) $s[ $key ];
+			// More levels than fit: show a fraction of the next one so people see there is more.
+			$map[ '--smt-eff-' . $suffix ] = $levels > $vis ? (string) ( $vis + 0.35 ) : (string) max( 1, $levels );
+		}
+		$css = '';
+		foreach ( $map as $k => $v ) {
+			$css .= $k . ':' . $v . ';';
+		}
+		return $css;
+	}
+
+	private static function cell( array $cell, array $s ): string {
+		switch ( $cell['t'] ) {
+			case 'check':
+				return '<span class="smt-cell smt-cell--check">' . self::mark( 'check' ) . '<span class="smt-sr">' . esc_html( $s['sr_check'] ) . '</span></span>';
+			case 'cross':
+				return '<span class="smt-cell smt-cell--cross">' . self::mark( 'cross' ) . '<span class="smt-sr">' . esc_html( $s['sr_cross'] ) . '</span></span>';
+			case 'addon':
+				$text = '' !== $cell['v'] ? $cell['v'] : $s['addon_label'];
+				return '<span class="smt-cell smt-cell--addon">' . esc_html( $text ) . '</span>';
+			case 'text':
+				return '<span class="smt-cell smt-cell--text">' . esc_html( $cell['v'] ) . '</span>';
+		}
+		return '<span class="smt-cell smt-cell--empty">' . esc_html( $s['empty_label'] ) . '</span>';
+	}
+
+	private static function mark( string $type ): string {
+		$d = 'check' === $type ? '<path d="M20 6 9 17l-5-5"></path>' : '<path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>';
+		return '<svg class="smt-mark" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $d . '</svg>';
+	}
+
+	public static function render( int $id, string $extra_class = '' ): string {
+		if ( ! SMT_Repository::exists( $id ) ) {
+			return current_user_can( 'edit_posts' )
+				? '<p class="smt-notice">' . esc_html__( 'Comparison table: choose a table.', 'sammenligningstabell' ) . '</p>'
+				: '';
+		}
+		$data = SMT_Repository::data( $id );
+		if ( ! $data['levels'] ) {
+			return '';
+		}
+		$s      = SMT_Settings::get();
+		$levels = $data['levels'];
+		$n      = count( $levels );
+		$uid    = 'smt-' . $id . '-' . wp_unique_id();
+		$title  = SMT_Repository::title( $id );
+
+		wp_enqueue_style( 'smt-frontend' );
+		wp_enqueue_script( 'smt-frontend' );
+
+		$h  = '<div class="' . esc_attr( trim( 'smt ' . $extra_class ) ) . '" style="' . esc_attr( self::style_vars( $s, $n ) ) . '" data-smt-table data-levels="' . esc_attr( (string) $n ) . '">';
+		$h .= '<div class="smt__frame">';
+		$h .= '<div class="smt__scroller" data-smt-scroller tabindex="0" role="region" aria-label="' . esc_attr( $title ) . '">';
+		$h .= '<div class="smt__grid" role="table" aria-label="' . esc_attr( $title ) . '">';
+
+		// Header row.
+		$h .= '<div class="smt__row smt__row--head" role="row">';
+		$h .= '<div class="smt__corner" role="columnheader">';
+		$h .= '<span class="smt-sr">' . esc_html( $title ) . '</span>';
+		$h .= '<div class="smt__nav" data-smt-nav hidden>';
+		$h .= '<button type="button" class="smt__arrow" data-smt-prev aria-label="' . esc_attr__( 'Scroll left', 'sammenligningstabell' ) . '">' . self::arrow( 'left' ) . '</button>';
+		$h .= '<button type="button" class="smt__arrow" data-smt-next aria-label="' . esc_attr__( 'Scroll right', 'sammenligningstabell' ) . '">' . self::arrow( 'right' ) . '</button>';
+		$h .= '</div></div>';
+		foreach ( $levels as $level ) {
+			$h .= '<div class="smt__head" role="columnheader">';
+			$h .= SMT_Icons::svg( $level['icon'], 26, 'smt__head-icon' );
+			$h .= '<span class="smt__head-label">' . esc_html( $level['label'] ) . '</span>';
+			$h .= '</div>';
+		}
+		$h .= '</div>';
+
+		foreach ( $data['rows'] as $i => $row ) {
+			$has_desc = '' !== trim( wp_strip_all_tags( $row['description'] ) );
+			$btn_id   = $uid . '-b' . $i;
+			$panel_id = $uid . '-p' . $i;
+			$h       .= '<div class="smt__row" role="row">';
+			$h       .= '<div class="smt__label" role="rowheader">';
+			if ( $has_desc ) {
+				$h .= '<button type="button" class="smt__toggle" id="' . esc_attr( $btn_id ) . '" aria-expanded="false" aria-controls="' . esc_attr( $panel_id ) . '">';
+				$h .= '<span class="smt__label-text">' . esc_html( $row['label'] ) . '</span>';
+				$h .= '<svg class="smt__chevron" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg>';
+				$h .= '</button>';
+			} else {
+				$h .= '<span class="smt__label-text">' . esc_html( $row['label'] ) . '</span>';
+			}
+			$h .= '</div>';
+			foreach ( $levels as $level ) {
+				$cell = $row['cells'][ $level['id'] ] ?? array( 't' => 'empty', 'v' => '' );
+				$h   .= '<div class="smt__cell" role="cell">' . self::cell( $cell, $s ) . '</div>';
+			}
+			$h .= '</div>';
+			if ( $has_desc ) {
+				$h .= '<div class="smt__panel" id="' . esc_attr( $panel_id ) . '" role="region" aria-labelledby="' . esc_attr( $btn_id ) . '" hidden>';
+				$h .= '<div class="smt__panel-inner">' . wp_kses_post( wpautop( $row['description'] ) ) . '</div>';
+				$h .= '</div>';
+			}
+		}
+
+		$h .= '</div></div>';
+		$h .= '<div class="smt__fade" aria-hidden="true"></div>';
+		$h .= '</div></div>';
+		return $h;
+	}
+
+	private static function arrow( string $dir ): string {
+		$d = 'left' === $dir ? '<path d="m15 18-6-6 6-6"></path>' : '<path d="m9 18 6-6-6-6"></path>';
+		return '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $d . '</svg>';
+	}
+}

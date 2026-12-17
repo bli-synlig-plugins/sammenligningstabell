@@ -1,0 +1,305 @@
+/* wpui color-input@3.1.0 */
+/*
+ * Color Input. Same frame as Input (36px, field border, 9px radius), with the native picker as a
+ * chip on the left. The text field is styled at (0,3,1), above WP forms.css
+ * (input[type="text"] at (0,1,1) and :focus at (0,2,1)), and every property WP sets is written out.
+ */
+.smtui-admin .smtui-color-input {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	box-sizing: border-box;
+	gap: 8px;
+	width: 220px;
+	max-width: 100%;
+	height: var(--smtui-h-md);
+	margin: 0;
+	padding: 0 10px 0 5px;
+	border: 1px solid var(--smtui-input);
+	border-radius: var(--smtui-radius-control);
+	background: var(--smtui-card);
+	vertical-align: middle;
+}
+
+.smtui-admin .smtui-color-input:has(> .smtui-color-input__text:focus),
+.smtui-admin .smtui-color-input:has(> .smtui-color-input__swatch:focus-visible) {
+	border-color: var(--smtui-ring);
+	outline: 2px solid var(--smtui-ring);
+	outline-offset: 2px;
+}
+
+.smtui-admin .smtui-color-input:has(.smtui-color-input__text[aria-invalid="true"]) {
+	border-color: var(--smtui-destructive);
+}
+
+.smtui-admin .smtui-color-input[aria-disabled="true"] {
+	background: var(--smtui-muted);
+	cursor: not-allowed;
+	opacity: 0.5;
+}
+
+.smtui-admin .smtui-color-input button.smtui-color-input__swatch {
+	position: relative;
+	display: block;
+	flex: 0 0 24px;
+	box-sizing: border-box;
+	width: 24px;
+	height: 24px;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 5px;
+	/* Checkerboard under transparent colors. */
+	background-color: var(--smtui-card);
+	background-image:
+		linear-gradient(45deg, var(--smtui-border) 25%, transparent 25%, transparent 75%, var(--smtui-border) 75%),
+		linear-gradient(45deg, var(--smtui-border) 25%, transparent 25%, transparent 75%, var(--smtui-border) 75%);
+	background-position: 0 0, 4px 4px;
+	background-size: 8px 8px;
+	box-shadow: none;
+	cursor: pointer;
+}
+
+.smtui-admin .smtui-color-input button.smtui-color-input__swatch:disabled {
+	cursor: not-allowed;
+}
+
+/* The field gets the ring, so the swatch needs none of its own. */
+.smtui-admin .smtui-color-input button.smtui-color-input__swatch:focus-visible {
+	outline: none;
+}
+
+/* The color itself. JS sets background-color. */
+.smtui-admin .smtui-color-input__overlay {
+	position: absolute;
+	inset: 0;
+	display: block;
+	border: 1px solid var(--smtui-border);
+	border-radius: 5px;
+	pointer-events: none;
+}
+
+/* Empty = "use the default", invalid = no color: a struck-through chip instead of the picker's black. */
+.smtui-admin .smtui-color-input[data-state="empty"] .smtui-color-input__overlay,
+.smtui-admin .smtui-color-input[data-state="invalid"] .smtui-color-input__overlay {
+	display: block;
+	background:
+		linear-gradient(
+			to top right,
+			transparent calc(50% - 1px),
+			var(--smtui-muted-foreground) calc(50% - 1px),
+			var(--smtui-muted-foreground) calc(50% + 1px),
+			transparent calc(50% + 1px)
+		),
+		var(--smtui-card);
+}
+
+.smtui-admin .smtui-color-input input.smtui-color-input__text,
+.smtui-admin .smtui-color-input input.smtui-color-input__text:focus {
+	appearance: none;
+	box-sizing: border-box;
+	flex: 1 1 auto;
+	width: 100%;
+	min-width: 0;
+	height: auto;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	outline: 0;
+	color: var(--smtui-foreground);
+	font-family: var(--smtui-font-mono);
+	font-size: 13px;
+	line-height: 20px;
+	vertical-align: middle;
+	transition: none;
+}
+
+.smtui-admin .smtui-color-input input.smtui-color-input__text::placeholder {
+	color: var(--smtui-muted-foreground);
+	opacity: 1;
+}
+
+.smtui-admin .smtui-color-input input.smtui-color-input__text:disabled {
+	background: transparent;
+	color: var(--smtui-foreground);
+	cursor: not-allowed;
+}
+
+/* Picker popover. */
+.smtui-admin .smtui-color-input__popover {
+	position: absolute;
+	top: calc(100% + 6px);
+	left: -1px;
+	z-index: 50;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	box-sizing: border-box;
+	width: 240px;
+	padding: 12px;
+	border: 1px solid var(--smtui-border);
+	border-radius: var(--smtui-radius-card);
+	background: var(--smtui-card);
+	box-shadow: var(--smtui-shadow-pop);
+}
+
+.smtui-admin .smtui-color-input__popover[hidden] {
+	display: none;
+}
+
+/* JS sets --smtui-hue (0–360). White to the right is less saturated, black down is darker. */
+.smtui-admin .smtui-color-input__area {
+	position: relative;
+	height: 150px;
+	border-radius: 6px;
+	background:
+		linear-gradient(to top, #000, transparent),
+		linear-gradient(to right, #fff, transparent),
+		hsl(var(--smtui-hue, 0) 100% 50%);
+	cursor: crosshair;
+	touch-action: none;
+}
+
+.smtui-admin .smtui-color-input__area:focus-visible {
+	outline: 2px solid var(--smtui-ring);
+	outline-offset: 2px;
+}
+
+.smtui-admin .smtui-color-input__thumb {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 14px;
+	height: 14px;
+	border: 2px solid #fff;
+	border-radius: 50%;
+	box-shadow: 0 0 0 1px #0000004d, 0 1px 3px #00000040;
+	transform: translate(-50%, -50%);
+	pointer-events: none;
+}
+
+.smtui-admin .smtui-color-input input.smtui-color-input__hue,
+.smtui-admin .smtui-color-input input.smtui-color-input__alpha {
+	appearance: none;
+	-webkit-appearance: none;
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	height: 12px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: var(--smtui-radius-pill);
+	box-shadow: inset 0 0 0 1px #0000001a;
+	cursor: pointer;
+}
+
+.smtui-admin .smtui-color-input input.smtui-color-input__hue {
+	background: linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f00 100%);
+}
+
+/* JS sets --smtui-color-rgb ("r, g, b"). The checkerboard shows through the transparent end. */
+.smtui-admin .smtui-color-input input.smtui-color-input__alpha {
+	background:
+		linear-gradient(to right, rgb(var(--smtui-color-rgb, 0 0 0) / 0), rgb(var(--smtui-color-rgb, 0 0 0) / 1)),
+		repeating-conic-gradient(var(--smtui-border) 0 25%, var(--smtui-card) 0 50%) 0 0 / 8px 8px;
+}
+
+.smtui-admin .smtui-color-input input.smtui-color-input__hue::-webkit-slider-thumb,
+.smtui-admin .smtui-color-input input.smtui-color-input__alpha::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	appearance: none;
+	width: 16px;
+	height: 16px;
+	border: 2px solid #fff;
+	border-radius: 50%;
+	background: transparent;
+	box-shadow: 0 0 0 1px #0000004d, 0 1px 3px #00000040;
+}
+
+.smtui-admin .smtui-color-input input.smtui-color-input__hue::-moz-range-thumb,
+.smtui-admin .smtui-color-input input.smtui-color-input__alpha::-moz-range-thumb {
+	box-sizing: border-box;
+	width: 16px;
+	height: 16px;
+	border: 2px solid #fff;
+	border-radius: 50%;
+	background: transparent;
+	box-shadow: 0 0 0 1px #0000004d, 0 1px 3px #00000040;
+}
+
+.smtui-admin .smtui-color-input input.smtui-color-input__hue:focus-visible,
+.smtui-admin .smtui-color-input input.smtui-color-input__alpha:focus-visible {
+	outline: 2px solid var(--smtui-ring);
+	outline-offset: 2px;
+}
+
+.smtui-admin .smtui-color-input__presets {
+	display: grid;
+	grid-template-columns: repeat(8, 1fr);
+	gap: 6px;
+}
+
+.smtui-admin .smtui-color-input button.smtui-color-input__preset {
+	aspect-ratio: 1;
+	width: 100%;
+	height: auto;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 5px;
+	box-shadow: inset 0 0 0 1px #0000001a;
+	cursor: pointer;
+}
+
+.smtui-admin .smtui-color-input button.smtui-color-input__preset[aria-pressed="true"] {
+	outline: 2px solid var(--smtui-foreground);
+	outline-offset: 2px;
+}
+
+.smtui-admin .smtui-color-input button.smtui-color-input__preset:focus-visible {
+	outline: 2px solid var(--smtui-ring);
+	outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+	.smtui-admin .smtui-color-input {
+		border-color: CanvasText;
+	}
+
+	.smtui-admin .smtui-color-input:has(> .smtui-color-input__text:focus),
+	.smtui-admin .smtui-color-input:has(> .smtui-color-input__swatch:focus-visible) {
+		outline-color: Highlight;
+	}
+
+	.smtui-admin .smtui-color-input[data-state="empty"] .smtui-color-input__overlay,
+	.smtui-admin .smtui-color-input[data-state="invalid"] .smtui-color-input__overlay {
+		forced-color-adjust: none;
+	}
+}
+
+/* Motion: the picker drops down from the field. */
+.smtui-admin .smtui-color-input__popover {
+	transition:
+		opacity var(--smtui-duration-fast, 120ms) ease,
+		transform var(--smtui-duration-fast, 120ms) var(--smtui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+		display var(--smtui-duration-fast, 120ms) allow-discrete;
+}
+
+.smtui-admin .smtui-color-input__popover[hidden] {
+	opacity: 0;
+	transform: translateY(-4px);
+}
+
+@starting-style {
+	.smtui-admin .smtui-color-input__popover:not([hidden]) {
+		opacity: 0;
+		transform: translateY(-4px);
+	}
+}

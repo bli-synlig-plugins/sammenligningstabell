@@ -1,0 +1,89 @@
+/* Sammenligningstabell: expandable rows, scroll buttons and the right-edge fade. */
+(function () {
+	'use strict';
+
+	function init(root) {
+		if (root.getAttribute('data-smt-ready')) {
+			return;
+		}
+		root.setAttribute('data-smt-ready', '1');
+
+		var scroller = root.querySelector('[data-smt-scroller]');
+		var nav = root.querySelector('[data-smt-nav]');
+		var prev = root.querySelector('[data-smt-prev]');
+		var next = root.querySelector('[data-smt-next]');
+		if (!scroller) {
+			return;
+		}
+
+		// Expand and collapse rows.
+		root.addEventListener('click', function (event) {
+			var toggle = event.target.closest('.smt__toggle');
+			if (!toggle || !root.contains(toggle)) {
+				return;
+			}
+			var panel = document.getElementById(toggle.getAttribute('aria-controls'));
+			if (!panel) {
+				return;
+			}
+			var open = toggle.getAttribute('aria-expanded') === 'true';
+			toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+			panel.hidden = open;
+		});
+
+		function columnWidth() {
+			var head = scroller.querySelector('.smt__head');
+			return head ? head.getBoundingClientRect().width : 120;
+		}
+
+		function update() {
+			var max = scroller.scrollWidth - scroller.clientWidth;
+			var scrollable = max > 2;
+			// The explanation panels follow the visible width, not the full grid.
+			root.style.setProperty('--smt-view-w', scroller.clientWidth + 'px');
+			if (nav) {
+				nav.hidden = !scrollable;
+			}
+			root.setAttribute('data-more', scrollable && scroller.scrollLeft < max - 2 ? 'true' : 'false');
+			if (prev) {
+				prev.disabled = scroller.scrollLeft <= 2;
+			}
+			if (next) {
+				next.disabled = scroller.scrollLeft >= max - 2;
+			}
+		}
+
+		function step(direction) {
+			var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			scroller.scrollBy({ left: direction * columnWidth(), behavior: reduce ? 'auto' : 'smooth' });
+		}
+
+		if (prev) {
+			prev.addEventListener('click', function () { step(-1); });
+		}
+		if (next) {
+			next.addEventListener('click', function () { step(1); });
+		}
+		scroller.addEventListener('scroll', update, { passive: true });
+		window.addEventListener('resize', update);
+		if (window.ResizeObserver) {
+			new ResizeObserver(update).observe(scroller);
+		}
+		update();
+	}
+
+	function scan() {
+		var nodes = document.querySelectorAll('[data-smt-table]');
+		for (var i = 0; i < nodes.length; i++) {
+			init(nodes[i]);
+		}
+	}
+
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', scan);
+	} else {
+		scan();
+	}
+	// UX Builder re-renders elements in its preview.
+	document.addEventListener('smt:init', scan);
+}());

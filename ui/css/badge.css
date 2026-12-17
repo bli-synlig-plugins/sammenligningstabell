@@ -1,0 +1,70 @@
+/* wpui badge@1.1.0 */
+/* Text sits on a soft fill so each variant keeps at least 4.5:1. */
+
+.smtui-admin .smtui-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	box-sizing: border-box;
+	max-width: 100%;
+	height: 20px;
+	min-height: 20px;
+	margin: 0;
+	padding: 0 8px;
+	border: 1px solid transparent;
+	border-radius: var(--smtui-radius-pill);
+	background: var(--smtui-primary);
+	box-shadow: none;
+	color: var(--smtui-primary-foreground);
+	font-family: inherit;
+	font-size: var(--smtui-text-small-size);
+	font-weight: 600;
+	line-height: var(--smtui-text-small-line);
+	white-space: nowrap;
+	vertical-align: middle;
+}
+
+.smtui-admin .smtui-badge[data-variant="secondary"] {
+	background: var(--smtui-muted);
+	border-color: transparent;
+	color: var(--smtui-foreground);
+}
+
+.smtui-admin .smtui-badge[data-variant="outline"] {
+	background: var(--smtui-card);
+	border-color: var(--smtui-input);
+	color: var(--smtui-foreground);
+}
+
+.smtui-admin .smtui-badge[data-variant="success"] {
+	background: var(--smtui-success-soft);
+	border-color: transparent;
+	color: var(--smtui-success);
+}
+
+.smtui-admin .smtui-badge[data-variant="warning"] {
+	background: var(--smtui-warning-soft);
+	border-color: transparent;
+	color: var(--smtui-warning);
+}
+
+.smtui-admin .smtui-badge[data-variant="destructive"] {
+	background: var(--smtui-destructive-soft);
+	border-color: transparent;
+	color: var(--smtui-destructive);
+}
+
+.smtui-admin .smtui-badge[data-shape="circle"] {
+	min-width: 20px;
+	width: auto;
+	padding: 0 5px;
+}
+
+@media (forced-colors: active) {
+	.smtui-admin .smtui-badge {
+		border: 1px solid ButtonText;
+		background: Canvas;
+		color: ButtonText;
+	}
+}

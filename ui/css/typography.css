@@ -1,0 +1,110 @@
+/* wpui typography@1.1.0 */
+.smtui-admin .smtui-h1,
+.smtui-admin .smtui-h2,
+.smtui-admin .smtui-h3 {
+	margin: 0;
+	padding: 0;
+	color: var(--smtui-foreground);
+	font-family: inherit;
+	font-weight: 600;
+}
+
+.smtui-admin .smtui-h1 {
+	font-size: var(--smtui-text-h1-size);
+	font-weight: 400;
+	line-height: var(--smtui-text-h1-line);
+}
+
+.smtui-admin .smtui-h2 {
+	font-size: var(--smtui-text-h2-size);
+	line-height: var(--smtui-text-h2-line);
+}
+
+.smtui-admin .smtui-h3 {
+	font-size: var(--smtui-text-h3-size);
+	line-height: var(--smtui-text-h3-line);
+}
+
+.smtui-admin .smtui-text {
+	margin: 0;
+	max-width: 62ch;
+	color: var(--smtui-foreground);
+	font-family: inherit;
+	font-size: var(--smtui-text-body-size);
+	font-weight: 400;
+	line-height: var(--smtui-text-body-line);
+}
+
+.smtui-admin .smtui-text[data-variant="muted"] {
+	color: var(--smtui-muted-foreground);
+	font-size: var(--smtui-text-muted-size);
+	line-height: var(--smtui-text-muted-line);
+}
+
+.smtui-admin .smtui-text[data-variant="subtle"] {
+	color: var(--smtui-subtle-foreground);
+}
+
+.smtui-admin .smtui-text[data-variant="small"] {
+	color: var(--smtui-muted-foreground);
+	font-size: var(--smtui-text-small-size);
+	font-weight: 500;
+	line-height: var(--smtui-text-small-line);
+}
+
+.smtui-admin .smtui-code {
+	padding: 1px 4px;
+	border-radius: 4px;
+	background: var(--smtui-muted);
+	color: var(--smtui-foreground);
+	font-family: var(--smtui-font-mono);
+	font-size: var(--smtui-text-body-size);
+	line-height: var(--smtui-text-body-line);
+}
+
+.smtui-admin a.smtui-link {
+	color: var(--smtui-primary);
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.smtui-admin a.smtui-link:hover {
+	color: var(--smtui-primary-hover);
+}
+
+.smtui-admin a.smtui-link:focus,
+.smtui-admin a.smtui-link:focus-visible {
+	outline: 2px solid var(--smtui-ring);
+	outline-offset: 2px;
+}
+
+.smtui-admin .smtui-page-header {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.smtui-admin .smtui-page-header__row {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.smtui-admin .smtui-page-header__actions {
+	display: flex;
+	align-items: center;
+	gap: var(--smtui-space-2);
+	margin-left: auto;
+}
+
+@media (forced-colors: active) {
+	.smtui-admin a.smtui-link {
+		color: LinkText;
+	}
+}
+
+.smtui-admin .smtui-page-header .smtui-text {
+	max-width: none;
+}

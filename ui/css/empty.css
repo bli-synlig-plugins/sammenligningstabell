@@ -1,0 +1,47 @@
+/* wpui empty@1.1.0 */
+.smtui-admin .smtui-empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	padding: 28px 16px;
+	border: 1px dashed var(--smtui-border);
+	border-radius: var(--smtui-radius-card);
+	background: var(--smtui-card);
+	text-align: center;
+}
+
+.smtui-admin .smtui-empty__media {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	margin-bottom: 4px;
+	border-radius: var(--smtui-radius-pill);
+	background: var(--smtui-muted);
+	color: var(--smtui-foreground);
+}
+
+.smtui-admin .smtui-empty__title,
+.smtui-admin .smtui-empty__description {
+	margin: 0;
+	max-width: 36ch;
+}
+
+.smtui-admin .smtui-empty__title {
+	color: var(--smtui-foreground);
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 20px;
+}
+
+.smtui-admin .smtui-empty__description {
+	color: var(--smtui-muted-foreground);
+	font-size: 13px;
+	line-height: 20px;
+}
+
+.smtui-admin .smtui-empty__content {
+	margin-top: 8px;
+}

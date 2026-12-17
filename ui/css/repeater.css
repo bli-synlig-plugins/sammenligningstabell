@@ -1,0 +1,210 @@
+/* wpui repeater@2.4.0 */
+/*
+ * Repeater. Rows are Accordion items (accordion.css styles trigger, chevron and panel);
+ * this file adds the head row with the actions beside the trigger.
+ */
+
+.smtui-admin .smtui-repeater {
+	display: flex;
+	flex-direction: column;
+	gap: var(--smtui-space-3);
+	min-width: 0;
+}
+
+.smtui-admin .smtui-repeater .smtui-repeater__label {
+	margin: 0;
+	color: var(--smtui-foreground);
+	font-size: var(--smtui-text-h3-size);
+	font-weight: 600;
+	line-height: var(--smtui-text-h3-line);
+}
+
+.smtui-admin .smtui-repeater .smtui-repeater__empty {
+	margin: 0;
+	padding: 14px 16px;
+	border: 1px dashed var(--smtui-input);
+	border-radius: var(--smtui-radius-card);
+	color: var(--smtui-muted-foreground);
+	background: var(--smtui-card);
+}
+
+/* No rows: no empty bordered box. */
+.smtui-admin .smtui-repeater .smtui-repeater__list:empty {
+	display: none;
+}
+
+.smtui-admin .smtui-repeater .smtui-repeater-row__head {
+	display: flex;
+	align-items: center;
+	gap: var(--smtui-space-1);
+	padding-right: var(--smtui-space-2);
+}
+
+.smtui-admin .smtui-repeater .smtui-repeater-row__heading {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.smtui-admin .smtui-repeater .smtui-repeater-row__trigger {
+	justify-content: flex-start;
+	padding-right: var(--smtui-space-2);
+}
+
+.smtui-admin .smtui-repeater .smtui-repeater-row__num {
+	flex: 0 0 auto;
+	min-width: 20px;
+	color: var(--smtui-muted-foreground);
+	font-variant-numeric: tabular-nums;
+}
+
+.smtui-admin .smtui-repeater .smtui-repeater-row__titles {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.smtui-admin .smtui-repeater .smtui-repeater-row__title {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.smtui-admin .smtui-repeater .smtui-repeater-row__description {
+	overflow: hidden;
+	color: var(--smtui-muted-foreground);
+	font-size: var(--smtui-text-muted-size);
+	font-weight: 400;
+	line-height: var(--smtui-text-muted-line);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.smtui-admin .smtui-repeater .smtui-repeater-row__actions {
+	display: flex;
+	flex: 0 0 auto;
+	align-items: center;
+	gap: 2px;
+}
+
+.smtui-admin .smtui-repeater .smtui-repeater-row__actions .smtui-btn:disabled {
+	visibility: hidden;
+}
+
+.smtui-admin .smtui-repeater .smtui-repeater-row__actions .smtui-btn.smtui-repeater-row__remove:hover {
+	color: var(--smtui-destructive);
+}
+
+/* An open row keeps a white head. The content gets the page background and a line under the head,
+ * instead of the accent that Accordion gives the whole open item. */
+.smtui-admin .smtui-repeater .smtui-repeater-row.smtui-accordion__item:has(> * > .smtui-accordion__heading > .smtui-accordion__trigger[aria-expanded="true"]) {
+	background: var(--smtui-card);
+}
+
+.smtui-admin .smtui-repeater .smtui-repeater-row__panel {
+	display: flex;
+	flex-direction: column;
+	padding: var(--smtui-space-4);
+	border-top: 1px solid var(--smtui-border);
+	background: var(--smtui-background);
+	/* muted-foreground is 4.44:1 on the gray background. Descriptions in the panel use the darker one. */
+	--smtui-muted-foreground: var(--smtui-subtle-foreground);
+}
+
+/* A settings row (horizontal Field) first in the panel starts at the panel padding. */
+.smtui-admin .smtui-repeater .smtui-repeater-row__panel > .smtui-field[data-orientation="horizontal"]:first-child {
+	padding-top: 0;
+}
+
+.smtui-admin .smtui-repeater .smtui-repeater-row:last-child .smtui-repeater-row__panel {
+	border-bottom-right-radius: calc(var(--smtui-radius-card) - 1px);
+	border-bottom-left-radius: calc(var(--smtui-radius-card) - 1px);
+}
+
+/* Open and close animate all the way to zero. Accordion only collapses height and padding-bottom,
+ * so the top padding and the line stayed until the panel was removed and the row jumped 17px. */
+.smtui-admin .smtui-repeater .smtui-repeater-row__panel {
+	transition:
+		height var(--smtui-duration, 180ms) var(--smtui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+		padding-top var(--smtui-duration, 180ms) var(--smtui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+		padding-bottom var(--smtui-duration, 180ms) var(--smtui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+		border-top-width var(--smtui-duration, 180ms) var(--smtui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+		opacity var(--smtui-duration, 180ms) ease,
+		transform var(--smtui-duration, 180ms) var(--smtui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+		display var(--smtui-duration, 180ms) allow-discrete;
+}
+
+.smtui-admin .smtui-repeater .smtui-repeater-row__panel[hidden] {
+	display: none;
+	height: 0;
+	padding-top: 0;
+	padding-bottom: 0;
+	border-top-width: 0;
+}
+
+@starting-style {
+	.smtui-admin .smtui-repeater .smtui-repeater-row__panel:not([hidden]) {
+		height: 0;
+		padding-top: 0;
+		padding-bottom: 0;
+		border-top-width: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.smtui-admin .smtui-repeater .smtui-repeater-row__panel {
+		transition: none;
+	}
+}
+
+.smtui-admin .smtui-repeater .smtui-repeater__footer {
+	display: flex;
+	justify-content: flex-start;
+}
+
+/* Narrow screens: the title gets up to two lines, and an arrow that cannot be used
+ * (up on the first row, down on the last) gives its room to the title. */
+@media (max-width: 782px) {
+	.smtui-admin .smtui-repeater .smtui-repeater-row__head {
+		gap: 0;
+		padding-right: var(--smtui-space-1);
+	}
+
+	.smtui-admin .smtui-repeater .smtui-repeater-row__trigger {
+		gap: 6px;
+		padding-left: var(--smtui-space-3);
+		padding-right: var(--smtui-space-1);
+	}
+
+	.smtui-admin .smtui-repeater .smtui-repeater-row__num {
+		min-width: 0;
+	}
+
+	.smtui-admin .smtui-repeater .smtui-repeater-row__title {
+		display: -webkit-box;
+		white-space: normal;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
+		overflow-wrap: anywhere;
+	}
+
+	.smtui-admin .smtui-repeater .smtui-repeater-row__actions {
+		gap: 0;
+	}
+
+	.smtui-admin .smtui-repeater .smtui-repeater-row__actions .smtui-btn:disabled {
+		display: none;
+	}
+}
+
+/* No add button (add_button => false): rows come from Smtui.repeater.add(). */
+.smtui-admin .smtui-repeater .smtui-repeater__footer[hidden] {
+	display: none;
+}
+
+@media (forced-colors: active) {
+	.smtui-admin .smtui-repeater .smtui-repeater__empty {
+		border-color: CanvasText;
+	}
+}
