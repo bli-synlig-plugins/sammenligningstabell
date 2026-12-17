@@ -10,8 +10,8 @@
 }
 
 .smt-settings { display: grid; gap: 16px; }
-.smt-settings-grid { display: grid; gap: 16px; }
-@media (min-width: 700px) { .smt-settings-grid { grid-template-columns: 1fr 1fr; } }
+.smtui-card__content.smt-settings-grid { display: grid; gap: 16px 24px; align-items: start; }
+@media (min-width: 700px) { .smtui-card__content.smt-settings-grid { grid-template-columns: 1fr 1fr; } }
 
 .smt-muted { margin: 0; color: var(--smtui-muted-foreground, #6a7183); font-size: 13px; }
 .smt-side-actions { display: grid; gap: 8px; margin-top: 12px; justify-items: stretch; }
@@ -64,3 +64,5 @@
 .smt-rich__area:focus { outline: 2px solid var(--smtui-ring, #3341f5); outline-offset: 0; }
 .smt-rich__area p { margin: 0 0 .6em; }
 .smt-rich__area ul { margin: 0 0 .6em 1.2em; list-style: disc; }
+
+.smt-settings-grid > .smtui-field { margin: 0; }

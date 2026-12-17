@@ -349,6 +349,8 @@
 		var area = root.querySelector('.smt-rich__area');
 		var field = root.querySelector('textarea[data-field="description"]');
 		var bar = root.querySelector('.smt-rich__toolbar');
+		// Set here: wp_kses in the PHP output strips contenteditable.
+		area.setAttribute('contenteditable', 'true');
 		area.innerHTML = clean(field.value);
 		bar.textContent = '';
 
