@@ -1,6 +1,5 @@
 /* Sammenligningstabell admin. Layout only; components come from kodekassa-ui. */
-.smt-nav-new { padding: 0 0 12px; }
-.smt-nav-new .smtui-btn { width: 100%; justify-content: center; }
+.smt-main-actions { display: flex; justify-content: flex-end; margin: 0 0 12px; }
 
 .smt-editor { display: grid; gap: 16px; align-items: start; }
 .smt-editor__main, .smt-editor__side { display: grid; gap: 16px; min-width: 0; }

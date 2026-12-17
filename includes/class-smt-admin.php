@@ -262,16 +262,17 @@ class SMT_Admin {
 			)
 		);
 
-		smtui_e(
-			smtui_admin_start(
-				array(
-					'title'       => __( 'Comparison tables', 'sammenligningstabell' ),
-					'description' => __( 'Build tables that compare insurance levels, and place them with a shortcode or the Flatsome UX Builder.', 'sammenligningstabell' ),
-					'version'     => SMT_VERSION,
-					'nav'         => '<div class="smt-nav-new">' . $new . '</div>' . $nav,
-				)
+		$start = smtui_admin_start(
+			array(
+				'title'       => __( 'Comparison tables', 'sammenligningstabell' ),
+				'description' => __( 'Build tables that compare insurance levels, and place them with a shortcode or the Flatsome UX Builder.', 'sammenligningstabell' ),
+				'version'     => SMT_VERSION,
+				'nav'         => $nav,
 			)
 		);
+		// The page header opens the main column; put the button above it.
+		$start = str_replace( '<main class="smtui-main">', '<main class="smtui-main"><div class="smt-main-actions">' . $new . '</div>', $start );
+		smtui_e( $start );
 
 		if ( 'settings' === $view ) {
 			smtui_e( self::settings_screen() );
