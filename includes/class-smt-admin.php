@@ -68,6 +68,8 @@ class SMT_Admin {
 			'addon_label'     => 'text',
 			'empty_label'     => 'text',
 			'icon_white'      => 'bool',
+			'header_border'       => 'bool',
+			'header_border_width' => 'int',
 			'sr_check'        => 'text',
 			'sr_cross'        => 'text',
 			'visible_mobile'  => 'int',
@@ -708,6 +710,35 @@ class SMT_Admin {
 							'name'       => 'icon_white',
 							'checked'    => ! empty( $s['icon_white'] ),
 							'data_field' => 'icon_white',
+						)
+					)
+				)
+				. smtui_field(
+					array(
+						'label'       => __( 'Header bottom border', 'sammenligningstabell' ),
+						'description' => __( 'Adds a border under the level headers. Color is set under Colors.', 'sammenligningstabell' ),
+					),
+					smtui_switch(
+						array(
+							'aria_label' => __( 'Header bottom border', 'sammenligningstabell' ),
+							'name'       => 'header_border',
+							'checked'    => ! empty( $s['header_border'] ),
+							'data_field' => 'header_border',
+						)
+					)
+				)
+				. smtui_field(
+					array(
+						'label'       => __( 'Header border thickness (px)', 'sammenligningstabell' ),
+						'description' => __( 'Used when the header bottom border is on.', 'sammenligningstabell' ),
+					),
+					smtui_input(
+						array(
+							'type'       => 'number',
+							'name'       => 'header_border_width',
+							'value'      => (string) $s['header_border_width'],
+							'data_field' => 'header_border_width',
+							'attrs'      => array( 'min' => '1', 'max' => '10' ),
 						)
 					)
 				)

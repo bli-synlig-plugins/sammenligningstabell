@@ -12,20 +12,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 class SMT_Settings {
 
 	/**
-	 * Defaults taken from watercircles.se (Flatsome primary #009ab2, secondary #005663, alert #ed1b2e).
+	 * Defaults: color set A (WCAG AA), based on watercircles.se's teal (#009ab2) darkened for contrast.
 	 */
 	public static function defaults(): array {
 		return array(
-			'color_primary'     => '#009ab2',
+			'color_primary'     => '#00778c',
 			'color_header_text' => '#ffffff',
-			'color_check'       => '#009ab2',
-			'color_cross'       => '#ed1b2e',
-			'color_addon'       => '#009ab2',
-			'color_value'       => '#009ab2',
-			'color_text'        => '#333333',
+			'color_check'       => '#00778c',
+			'color_cross'       => '#c4162a',
+			'color_addon'       => '#00778c',
+			'color_value'       => '#005663',
+			'color_text'        => '#262626',
 			'color_label_bg'    => '#ffffff',
 			'color_cell_bg'     => '#ffffff',
-			'color_line'        => '#e1e8ec',
+			'color_line'        => '#dfe6ea',
+			'color_header_border' => '#005663',
+			'header_border'     => 0,
+			'header_border_width' => 3,
 			'icon_white'        => 1,
 			'radius'            => 0,
 			'addon_label'       => 'Tillägg',
@@ -51,6 +54,7 @@ class SMT_Settings {
 			'color_text'        => array( __( 'Body text', 'sammenligningstabell' ), __( 'Row labels and descriptions.', 'sammenligningstabell' ) ),
 			'color_label_bg'    => array( __( 'Label column background', 'sammenligningstabell' ), __( 'The first, fixed column.', 'sammenligningstabell' ) ),
 			'color_cell_bg'     => array( __( 'Cell background', 'sammenligningstabell' ), __( 'The level cells. White gives the cleanest look.', 'sammenligningstabell' ) ),
+			'color_header_border' => array( __( 'Header border', 'sammenligningstabell' ), __( 'Bottom border of the header, when enabled below.', 'sammenligningstabell' ) ),
 			'color_line'        => array( __( 'Row divider', 'sammenligningstabell' ), __( 'The thin line between rows.', 'sammenligningstabell' ) ),
 		);
 	}
@@ -70,6 +74,8 @@ class SMT_Settings {
 			$value       = isset( $raw[ $key ] ) ? smtui_color_input_sanitize( $raw[ $key ] ) : '';
 			$out[ $key ] = '' !== $value ? $value : $defaults[ $key ];
 		}
+		$out['header_border']       = ! empty( $raw['header_border'] ) ? 1 : 0;
+		$out['header_border_width'] = isset( $raw['header_border_width'] ) ? max( 1, min( 10, (int) $raw['header_border_width'] ) ) : $defaults['header_border_width'];
 		$out['icon_white']      = ! empty( $raw['icon_white'] ) ? 1 : 0;
 		$out['radius']          = isset( $raw['radius'] ) ? max( 0, min( 24, (int) $raw['radius'] ) ) : $defaults['radius'];
 		$out['addon_label']     = isset( $raw['addon_label'] ) ? sanitize_text_field( (string) $raw['addon_label'] ) : $defaults['addon_label'];

@@ -3,7 +3,7 @@
  * Plugin Name: Sammenligningstabell
  * Plugin URI: https://www.kodekassa.no/plugins/sammenligningstabell
  * Description: Comparison tables for insurance levels, with expandable rows, horizontal scroll on narrow screens, a shortcode and a Flatsome UX Builder element.
- * Version: 1.1.0
+ * Version: 1.2.0
  * Requires at least: 6.4
  * Requires PHP: 8.1
  * Author: Benjamin Pedersen
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SMT_VERSION', '1.1.0' );
+define( 'SMT_VERSION', '1.2.0' );
 define( 'SMT_PLUGIN_FILE', __FILE__ );
 define( 'SMT_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SMT_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
