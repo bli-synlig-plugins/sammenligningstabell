@@ -2,7 +2,7 @@
 
 WordPress-plugin for sammenligningstabeller (forsikring m.m.) med nivåkolonner, utvidbare rader, horisontal scroll på smale skjermer, shortcode og Flatsome UX Builder-element.
 
-**Versjon:** 1.3.1 · **Forfatter:** Benjamin Pedersen
+**Versjon:** 1.3.2 · **Forfatter:** Benjamin Pedersen
 
 ## Krav
 

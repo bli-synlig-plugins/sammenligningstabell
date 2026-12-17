@@ -2,6 +2,15 @@
 (function () {
 	'use strict';
 
+	// UX Builder re-inserts this script with every preview render: run the setup only once.
+	if (window.smtFrontendLoaded) {
+		if (typeof window.smtScan === 'function') {
+			window.smtScan();
+		}
+		return;
+	}
+	window.smtFrontendLoaded = true;
+
 	function init(root) {
 		if (root.getAttribute('data-smt-ready')) {
 			return;
@@ -255,6 +264,7 @@
 		}
 	}
 
+	window.smtScan = scan;
 	if (document.readyState === 'loading') {
 		document.addEventListener('DOMContentLoaded', scan);
 	} else {
