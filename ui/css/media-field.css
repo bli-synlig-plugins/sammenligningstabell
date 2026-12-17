@@ -1,0 +1,185 @@
+/* wpui media-field@2.2.0 */
+.smtui-admin .smtui-media-field {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	min-width: 0;
+}
+
+.smtui-admin .smtui-media-field__empty[hidden],
+.smtui-admin .smtui-media-field__preview[hidden] {
+	display: none;
+}
+
+/* Empty: a dashed area that opens the media library. */
+.smtui-admin .smtui-media-field__drop {
+	appearance: none;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	width: 100%;
+	min-height: 112px;
+	margin: 0;
+	padding: 20px 16px;
+	border: 1px dashed var(--smtui-input);
+	border-radius: var(--smtui-radius-card);
+	background: var(--smtui-card);
+	box-shadow: none;
+	color: var(--smtui-foreground);
+	font-family: inherit;
+	text-align: center;
+	cursor: pointer;
+	outline: none;
+	transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.smtui-admin .smtui-media-field__drop:hover {
+	border-color: var(--smtui-primary);
+	background: var(--smtui-accent);
+}
+
+.smtui-admin .smtui-media-field__drop:focus-visible {
+	border-color: var(--smtui-primary);
+	outline: 2px solid var(--smtui-ring);
+	outline-offset: 2px;
+}
+
+.smtui-admin .smtui-media-field__drop:disabled {
+	border-color: var(--smtui-border);
+	background: var(--smtui-card);
+	color: var(--smtui-disabled-fg);
+	cursor: not-allowed;
+}
+
+.smtui-admin .smtui-media-field__drop-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	margin-bottom: 4px;
+	border-radius: var(--smtui-radius-control);
+	background: var(--smtui-muted);
+	color: var(--smtui-foreground);
+}
+
+.smtui-admin .smtui-media-field__drop-label {
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 20px;
+}
+
+.smtui-admin .smtui-media-field__drop-hint {
+	color: var(--smtui-muted-foreground);
+	font-size: 12px;
+	line-height: 18px;
+}
+
+/* Chosen image, row: thumbnail, name and size, actions. Same shape as Item. */
+.smtui-admin .smtui-media-field__preview {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 10px 12px;
+	border: 1px solid var(--smtui-border);
+	border-radius: var(--smtui-radius-control);
+	background: var(--smtui-card);
+}
+
+.smtui-admin .smtui-media-field__thumb {
+	flex: none;
+	width: 48px;
+	height: 48px;
+	overflow: hidden;
+	border-radius: 6px;
+	background: var(--smtui-muted);
+}
+
+.smtui-admin .smtui-media-field__img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.smtui-admin .smtui-media-field__body {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.smtui-admin .smtui-media-field__name,
+.smtui-admin .smtui-media-field__meta {
+	margin: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.smtui-admin .smtui-media-field__name {
+	color: var(--smtui-foreground);
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 20px;
+}
+
+.smtui-admin .smtui-media-field__meta {
+	color: var(--smtui-muted-foreground);
+	font-size: 12px;
+	line-height: 18px;
+}
+
+.smtui-admin .smtui-media-field__meta:empty {
+	display: none;
+}
+
+.smtui-admin .smtui-media-field__actions {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 4px;
+}
+
+/* Featured: the image fills the card, with the actions under it. */
+.smtui-admin .smtui-media-field[data-variant="featured"] .smtui-media-field__preview {
+	flex-direction: column;
+	align-items: stretch;
+	gap: 8px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+}
+
+.smtui-admin .smtui-media-field[data-variant="featured"] .smtui-media-field__thumb {
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 10;
+	border: 1px solid var(--smtui-border);
+	border-radius: var(--smtui-radius-control);
+}
+
+.smtui-admin .smtui-media-field[data-variant="featured"] .smtui-media-field__actions {
+	justify-content: space-between;
+}
+
+.smtui-admin .smtui-media-field[data-variant="featured"] .smtui-media-field__actions .smtui-btn {
+	padding-inline: 0;
+}
+
+.smtui-admin .smtui-media-field[data-variant="featured"] .smtui-media-field__remove {
+	color: var(--smtui-destructive);
+}
+
+.smtui-admin .smtui-media-field[data-variant="featured"] .smtui-media-field__drop {
+	aspect-ratio: 16 / 10;
+	min-height: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.smtui-admin .smtui-media-field__drop {
+		transition: none;
+	}
+}

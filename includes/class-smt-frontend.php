@@ -108,7 +108,8 @@ class SMT_Frontend {
 		wp_enqueue_script( 'smt-frontend' );
 		$h_assets = self::inline_assets();
 
-		$h  = $h_assets . '<div class="' . esc_attr( trim( 'smt ' . $extra_class ) ) . '" style="' . esc_attr( self::style_vars( $s, $n ) ) . '" data-smt-table data-levels="' . esc_attr( (string) $n ) . '">';
+		$classes = trim( 'smt ' . ( ! empty( $s['icon_white'] ) ? 'smt--white-icons ' : '' ) . $extra_class );
+		$h       = $h_assets . '<div class="' . esc_attr( $classes ) . '" style="' . esc_attr( self::style_vars( $s, $n ) ) . '" data-smt-table data-levels="' . esc_attr( (string) $n ) . '">';
 		$h .= '<div class="smt__frame">';
 		$h .= '<div class="smt__scroller" data-smt-scroller tabindex="0" role="region" aria-label="' . esc_attr( $title ) . '">';
 		$h .= '<div class="smt__grid" role="table" aria-label="' . esc_attr( $title ) . '">';
@@ -123,7 +124,7 @@ class SMT_Frontend {
 		$h .= '</div></div>';
 		foreach ( $levels as $level ) {
 			$h .= '<div class="smt__head" role="columnheader">';
-			$h .= SMT_Icons::svg( $level['icon'], 26, 'smt__head-icon' );
+			$h .= self::level_image( (int) $level['image'] );
 			$h .= '<span class="smt__head-label">' . esc_html( $level['label'] ) . '</span>';
 			$h .= '</div>';
 		}
@@ -182,6 +183,20 @@ class SMT_Frontend {
 		}
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		return isset( $_GET['app'] ) && 'uxbuilder' === sanitize_key( wp_unslash( $_GET['app'] ) ) || ( wp_doing_ajax() && isset( $_REQUEST['action'] ) && 0 === strpos( (string) $_REQUEST['action'], 'ux_builder' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	}
+
+	/**
+	 * The level's picture from the media library. Decorative: the name is next to it.
+	 */
+	private static function level_image( int $id ): string {
+		if ( $id <= 0 ) {
+			return '';
+		}
+		$url = wp_get_attachment_image_url( $id, 'medium' );
+		if ( ! $url ) {
+			return '';
+		}
+		return '<img class="smt__head-icon" src="' . esc_url( $url ) . '" alt="" width="28" height="28" loading="lazy" decoding="async" />';
 	}
 
 	private static function arrow( string $dir ): string {

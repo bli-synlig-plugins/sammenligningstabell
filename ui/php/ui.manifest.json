@@ -22,7 +22,8 @@
     "empty",
     "switch",
     "alert",
-    "toggle-group"
+    "toggle-group",
+    "media-field"
   ],
   "css": [
     "tokens.css",
@@ -48,7 +49,8 @@
     "empty.css",
     "switch.css",
     "alert.css",
-    "toggle-group.css"
+    "toggle-group.css",
+    "media-field.css"
   ],
   "js": [
     "core.js",
@@ -59,7 +61,8 @@
     "dialog.js",
     "repeater.js",
     "color-input.js",
-    "nav-menu.js"
+    "nav-menu.js",
+    "media-field.js"
   ],
   "assets": "ui"
 }
