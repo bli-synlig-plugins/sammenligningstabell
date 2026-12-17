@@ -1,0 +1,126 @@
+/* wpui dialog@1.5.0 */
+/* Above the admin bar (99999) and the save bar (100000). showModal() also uses the top layer. */
+
+.smtui-admin dialog.smtui-dialog {
+	z-index: var(--smtui-z-dialog);
+	width: min(420px, calc(100% - 32px));
+	max-width: 420px;
+	margin: auto;
+	padding: 0;
+	border: 1px solid var(--smtui-border);
+	border-radius: var(--smtui-radius-card);
+	background: var(--smtui-card);
+	color: var(--smtui-foreground);
+	box-shadow: var(--smtui-shadow-pop);
+}
+
+.smtui-admin dialog.smtui-dialog::backdrop {
+	background: #161a2380;
+}
+
+.smtui-admin .smtui-dialog__panel {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 0;
+	padding: 20px;
+}
+
+.smtui-admin .smtui-dialog__close {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	width: 28px;
+	height: 28px;
+	min-height: 28px;
+	color: var(--smtui-muted-foreground);
+}
+
+.smtui-admin .smtui-dialog__close:hover {
+	color: var(--smtui-foreground);
+}
+
+/* #poststuff: wp-admin/css/edit.css styles `#poststuff h2` at (1,0,1) on post.php. */
+.smtui-admin .smtui-dialog__title,
+#poststuff .smtui-dialog__title {
+	margin: 0;
+	padding: 0;
+	color: var(--smtui-foreground);
+	font-size: 17px;
+	font-weight: 600;
+	line-height: 24px;
+}
+
+/* Room for the X button. */
+.smtui-admin .smtui-dialog:not([data-dismissible="false"]) .smtui-dialog__title,
+#poststuff .smtui-dialog:not([data-dismissible="false"]) .smtui-dialog__title {
+	padding-right: 28px;
+}
+
+.smtui-admin .smtui-dialog__description {
+	margin: 0;
+	color: var(--smtui-muted-foreground);
+	font-size: 13px;
+	line-height: 20px;
+}
+
+.smtui-admin .smtui-dialog__actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 8px;
+}
+
+/* (0,4,0): beats the text-style destructive button variant (0,3,0). In a dialog the destructive confirm is a filled button. */
+.smtui-admin .smtui-dialog__actions .smtui-btn[data-variant="destructive"] {
+	background: var(--smtui-destructive);
+	border-color: var(--smtui-destructive);
+	color: var(--smtui-primary-foreground);
+	text-decoration: none;
+}
+
+.smtui-admin .smtui-dialog__actions .smtui-btn[data-variant="destructive"]:hover {
+	background: var(--smtui-destructive-hover);
+	border-color: var(--smtui-destructive-hover);
+	color: var(--smtui-primary-foreground);
+}
+
+/* Motion: fades in and rises a little on open, and fades out on close. Browsers without
+ * @starting-style or allow-discrete open and close instantly, as before. */
+.smtui-admin dialog.smtui-dialog {
+	transition:
+		opacity var(--smtui-duration, 180ms) var(--smtui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+		transform var(--smtui-duration, 180ms) var(--smtui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+		overlay var(--smtui-duration, 180ms) allow-discrete,
+		display var(--smtui-duration, 180ms) allow-discrete;
+}
+
+.smtui-admin dialog.smtui-dialog:not([open]) {
+	opacity: 0;
+	transform: translateY(8px) scale(0.98);
+}
+
+@starting-style {
+	.smtui-admin dialog.smtui-dialog[open] {
+		opacity: 0;
+		transform: translateY(8px) scale(0.98);
+	}
+}
+
+.smtui-admin dialog.smtui-dialog::backdrop {
+	transition:
+		opacity var(--smtui-duration, 180ms) ease,
+		overlay var(--smtui-duration, 180ms) allow-discrete,
+		display var(--smtui-duration, 180ms) allow-discrete;
+}
+
+.smtui-admin dialog.smtui-dialog:not([open])::backdrop {
+	opacity: 0;
+}
+
+@starting-style {
+	.smtui-admin dialog.smtui-dialog[open]::backdrop {
+		opacity: 0;
+	}
+}

@@ -1,0 +1,103 @@
+/* wpui switch@1.1.0 */
+.smtui-admin .smtui-switch {
+	/* Only the control and its text are clickable, not the rest of a stretched row. */
+	align-self: flex-start;
+	width: fit-content;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	color: var(--smtui-foreground);
+	font-size: 13px;
+	line-height: 20px;
+	cursor: pointer;
+}
+
+.smtui-admin input.smtui-switch__input {
+	appearance: none;
+	-webkit-appearance: none;
+	position: relative;
+	display: inline-block;
+	box-sizing: border-box;
+	flex: none;
+	width: 42px;
+	height: 24px;
+	min-width: 42px;
+	min-height: 24px;
+	margin: 0;
+	padding: 0;
+	border: 1px solid var(--smtui-switch-off);
+	border-radius: var(--smtui-radius-pill);
+	background: var(--smtui-switch-off);
+	background-color: var(--smtui-switch-off);
+	background-image: none;
+	box-shadow: none;
+	color: var(--smtui-foreground);
+	font: inherit;
+	line-height: 24px;
+	vertical-align: middle;
+	outline: none;
+	cursor: pointer;
+	transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.smtui-admin input.smtui-switch__input::before,
+.smtui-admin input.smtui-switch__input:checked::before {
+	content: none;
+	display: none;
+}
+
+.smtui-admin input.smtui-switch__input::after {
+	content: "";
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: 18px;
+	height: 18px;
+	border-radius: var(--smtui-radius-pill);
+	background: #ffffff;
+	box-shadow: var(--smtui-shadow-thumb);
+	transition: transform 120ms ease;
+}
+
+.smtui-admin input.smtui-switch__input:checked {
+	background: var(--smtui-primary);
+	background-color: var(--smtui-primary);
+	border-color: var(--smtui-primary);
+}
+
+.smtui-admin input.smtui-switch__input:checked::after {
+	transform: translateX(18px);
+}
+
+.smtui-admin input.smtui-switch__input:focus,
+.smtui-admin input.smtui-switch__input:focus-visible {
+	box-shadow: none;
+	outline: 2px solid var(--smtui-ring);
+	outline-offset: 2px;
+}
+
+.smtui-admin input.smtui-switch__input:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+@media (forced-colors: active) {
+	.smtui-admin input.smtui-switch__input {
+		appearance: auto;
+		-webkit-appearance: auto;
+		border: 1px solid ButtonText;
+		background: Canvas;
+	}
+
+	.smtui-admin input.smtui-switch__input::after {
+		display: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.smtui-admin input.smtui-switch__input,
+	.smtui-admin input.smtui-switch__input::after {
+		transition: none;
+	}
+}

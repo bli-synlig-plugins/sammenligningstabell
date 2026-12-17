@@ -1,0 +1,323 @@
+/* wpui save-bar@2.4.0 */
+/*
+ * Save bar and toast.
+ * Selectors on the bar's buttons are (0,4,0) so they beat the button variants (0,3,0).
+ * The bar centres on the content area, not the window: the WP admin menu is 160px,
+ * 36px when folded (body.folded, or auto-fold between 783 and 960), 0 below 783.
+ */
+
+.smtui-admin .smtui-save-bar {
+	--smtui-menu-w: 160px;
+	position: fixed;
+	bottom: 20px;
+	left: calc(var(--smtui-menu-w) + (100vw - var(--smtui-menu-w)) / 2);
+	z-index: var(--smtui-z-save);
+	display: flex;
+	align-items: center;
+	gap: var(--smtui-space-5);
+	box-sizing: border-box;
+	width: max-content;
+	max-width: calc(100vw - var(--smtui-menu-w) - 40px);
+	margin: 0;
+	padding: 10px 10px 10px 18px;
+	border: 1px solid var(--smtui-inverse-border);
+	border-radius: var(--smtui-radius-card);
+	background: var(--smtui-inverse);
+	box-shadow: var(--smtui-shadow-bar);
+	color: var(--smtui-primary-foreground);
+	transform: translate(-50%, 0);
+	opacity: 1;
+	visibility: visible;
+	transition: transform 180ms ease, opacity 180ms ease, visibility 0s linear 0s;
+}
+
+/* Hidden means hidden: visibility removes the buttons from the tab order (JS also sets inert). */
+.smtui-admin .smtui-save-bar[data-state="hidden"] {
+	transform: translate(-50%, 16px);
+	opacity: 0;
+	visibility: hidden;
+	transition: transform 180ms ease, opacity 180ms ease, visibility 0s linear 180ms;
+}
+
+body.folded .smtui-admin .smtui-save-bar {
+	--smtui-menu-w: 36px;
+}
+
+@media (max-width: 960px) {
+	body.auto-fold .smtui-admin .smtui-save-bar {
+		--smtui-menu-w: 36px;
+	}
+}
+
+@media (max-width: 782px) {
+	.smtui-admin .smtui-save-bar,
+	body.folded .smtui-admin .smtui-save-bar,
+	body.auto-fold .smtui-admin .smtui-save-bar {
+		--smtui-menu-w: 0px;
+	}
+}
+
+.smtui-admin .smtui-save-bar .smtui-save-bar__text {
+	margin: 0;
+	color: var(--smtui-primary-foreground);
+	font-size: var(--smtui-text-body-size);
+	font-weight: 600;
+	line-height: var(--smtui-text-body-line);
+}
+
+.smtui-admin .smtui-save-bar .smtui-save-bar__actions {
+	display: flex;
+	flex: 0 0 auto;
+	align-items: center;
+	gap: var(--smtui-space-2);
+}
+
+.smtui-admin .smtui-save-bar .smtui-btn.smtui-save-bar__reset {
+	border-color: transparent;
+	background: transparent;
+	color: var(--smtui-primary-foreground);
+}
+
+.smtui-admin .smtui-save-bar .smtui-btn.smtui-save-bar__reset:hover {
+	border-color: transparent;
+	background: var(--smtui-inverse-border);
+	color: var(--smtui-primary-foreground);
+}
+
+.smtui-admin .smtui-save-bar .smtui-btn.smtui-save-bar__submit {
+	border-color: var(--smtui-card);
+	background: var(--smtui-card);
+	color: var(--smtui-foreground);
+}
+
+.smtui-admin .smtui-save-bar .smtui-btn.smtui-save-bar__submit:hover {
+	border-color: var(--smtui-muted-hover);
+	background: var(--smtui-muted-hover);
+	color: var(--smtui-foreground);
+}
+
+.smtui-admin .smtui-save-bar .smtui-btn:focus-visible {
+	outline: 2px solid var(--smtui-ring-inverse);
+	outline-offset: 2px;
+}
+
+/* Changed fields get a warning dot by the label and a warning border. */
+.smtui-admin .smtui-field[data-dirty="true"] .smtui-label::after,
+.smtui-admin .smtui-repeater[data-dirty="true"] .smtui-repeater__label::after {
+	content: "";
+	display: inline-block;
+	width: 6px;
+	height: 6px;
+	margin-left: 6px;
+	border-radius: var(--smtui-radius-pill);
+	background: var(--smtui-warning-border);
+	vertical-align: middle;
+}
+
+/* Toasts sit top right, under the admin bar, so they never cover the save bar. */
+.smtui-admin .smtui-toaster {
+	position: fixed;
+	top: calc(var(--smtui-adminbar-h) + 16px);
+	right: 20px;
+	z-index: var(--smtui-z-toast);
+	display: flex;
+	flex-direction: column;
+	gap: var(--smtui-space-2);
+	width: 360px;
+	max-width: calc(100vw - 40px);
+	pointer-events: none;
+}
+
+.smtui-admin .smtui-toaster .smtui-toast {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--smtui-space-3);
+	box-sizing: border-box;
+	margin: 0;
+	padding: 12px 8px 12px 14px;
+	border: 1px solid var(--smtui-border);
+	border-left-width: 4px;
+	border-radius: var(--smtui-radius-control);
+	background: var(--smtui-card);
+	box-shadow: var(--smtui-shadow-pop);
+	color: var(--smtui-foreground);
+	pointer-events: auto;
+	animation: smtui-toast-in 180ms ease;
+}
+
+.smtui-admin .smtui-toaster .smtui-toast[data-type="success"] {
+	border-color: var(--smtui-border);
+	border-left-color: var(--smtui-success);
+}
+
+.smtui-admin .smtui-toaster .smtui-toast[data-type="info"] {
+	border-color: var(--smtui-border);
+	border-left-color: var(--smtui-primary);
+}
+
+.smtui-admin .smtui-toaster .smtui-toast[data-type="error"] {
+	border-color: var(--smtui-border);
+	border-left-color: var(--smtui-destructive);
+}
+
+.smtui-admin .smtui-toaster .smtui-toast[data-state="closing"] {
+	opacity: 0;
+	transition: opacity 160ms ease;
+}
+
+.smtui-admin .smtui-toaster .smtui-toast__icon {
+	display: inline-flex;
+	flex: 0 0 auto;
+	padding-top: 1px;
+}
+
+.smtui-admin .smtui-toaster .smtui-toast[data-type="success"] .smtui-toast__icon {
+	color: var(--smtui-success);
+}
+
+.smtui-admin .smtui-toaster .smtui-toast[data-type="info"] .smtui-toast__icon {
+	color: var(--smtui-primary);
+}
+
+.smtui-admin .smtui-toaster .smtui-toast[data-type="error"] .smtui-toast__icon {
+	color: var(--smtui-destructive);
+}
+
+.smtui-admin .smtui-toaster .smtui-toast__text {
+	flex: 1 1 auto;
+	margin: 0;
+	color: var(--smtui-foreground);
+	font-size: var(--smtui-text-body-size);
+	font-weight: 500;
+	line-height: var(--smtui-text-body-line);
+}
+
+.smtui-admin .smtui-toaster .smtui-toast__action,
+.smtui-admin .smtui-toaster .smtui-toast__close {
+	appearance: none;
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	height: var(--smtui-h-icon);
+	min-height: var(--smtui-h-icon);
+	margin: -4px 0;
+	padding: 0 8px;
+	border: 0;
+	border-radius: var(--smtui-radius-control);
+	background: transparent;
+	box-shadow: none;
+	color: var(--smtui-primary);
+	font-family: inherit;
+	font-size: var(--smtui-text-body-size);
+	font-weight: 600;
+	line-height: var(--smtui-text-body-line);
+	cursor: pointer;
+	outline: none;
+	vertical-align: middle;
+}
+
+.smtui-admin .smtui-toaster .smtui-toast__close {
+	width: var(--smtui-h-icon);
+	padding: 0;
+	color: var(--smtui-muted-foreground);
+}
+
+.smtui-admin .smtui-toaster .smtui-toast__action:hover,
+.smtui-admin .smtui-toaster .smtui-toast__close:hover {
+	background: var(--smtui-muted-hover);
+	color: var(--smtui-foreground);
+}
+
+.smtui-admin .smtui-toaster .smtui-toast__action:focus-visible,
+.smtui-admin .smtui-toaster .smtui-toast__close:focus-visible {
+	outline: 2px solid var(--smtui-ring);
+	outline-offset: 2px;
+}
+
+@keyframes smtui-toast-in {
+	from {
+		opacity: 0;
+		transform: translateY(-8px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@media (max-width: 782px) {
+	.smtui-admin .smtui-save-bar {
+		right: 10px;
+		left: 10px;
+		bottom: 10px;
+		width: auto;
+		max-width: none;
+		flex-wrap: wrap;
+		gap: var(--smtui-space-2);
+		padding: 10px 12px;
+		transform: none;
+	}
+
+	.smtui-admin .smtui-save-bar[data-state="hidden"] {
+		transform: translateY(16px);
+	}
+
+	.smtui-admin .smtui-save-bar .smtui-save-bar__text {
+		flex: 1 1 100%;
+	}
+
+	.smtui-admin .smtui-save-bar .smtui-save-bar__actions {
+		flex: 1 1 100%;
+		justify-content: flex-end;
+	}
+
+	.smtui-admin .smtui-toaster {
+		right: 10px;
+		left: 10px;
+		width: auto;
+		max-width: none;
+	}
+
+	.smtui-admin .smtui-toaster .smtui-toast__action,
+	.smtui-admin .smtui-toaster .smtui-toast__close {
+		height: 44px;
+		min-height: 44px;
+		margin: -12px 0;
+	}
+
+	.smtui-admin .smtui-toaster .smtui-toast__close {
+		width: 44px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.smtui-admin .smtui-save-bar,
+	.smtui-admin .smtui-save-bar[data-state="hidden"],
+	.smtui-admin .smtui-toaster .smtui-toast,
+	.smtui-admin .smtui-toaster .smtui-toast[data-state="closing"] {
+		animation: none;
+		transition: none;
+	}
+}
+
+@media (forced-colors: active) {
+	.smtui-admin .smtui-save-bar,
+	.smtui-admin .smtui-toaster .smtui-toast {
+		border: 1px solid CanvasText;
+		background: Canvas;
+		color: CanvasText;
+	}
+
+	.smtui-admin .smtui-save-bar .smtui-save-bar__text,
+	.smtui-admin .smtui-toaster .smtui-toast__text {
+		color: CanvasText;
+	}
+
+	.smtui-admin .smtui-field[data-dirty="true"] .smtui-label::after,
+	.smtui-admin .smtui-repeater[data-dirty="true"] .smtui-repeater__label::after {
+		background: Highlight;
+	}
+}

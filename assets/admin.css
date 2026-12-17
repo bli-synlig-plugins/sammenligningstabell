@@ -1,0 +1,66 @@
+/* Sammenligningstabell admin. Layout only; components come from kodekassa-ui. */
+.smt-nav-new { padding: 0 0 12px; }
+.smt-nav-new .smtui-btn { width: 100%; justify-content: center; }
+
+.smt-editor { display: grid; gap: 16px; align-items: start; }
+.smt-editor__main, .smt-editor__side { display: grid; gap: 16px; min-width: 0; }
+@media (min-width: 1100px) {
+	.smt-editor { grid-template-columns: minmax(0, 1fr) 280px; }
+	.smt-editor__side { position: sticky; top: calc(var(--smtui-adminbar-h, 32px) + 16px); }
+}
+
+.smt-settings { display: grid; gap: 16px; }
+.smt-settings-grid { display: grid; gap: 16px; }
+@media (min-width: 700px) { .smt-settings-grid { grid-template-columns: 1fr 1fr; } }
+
+.smt-muted { margin: 0; color: var(--smtui-muted-foreground, #6a7183); font-size: 13px; }
+.smt-side-actions { display: grid; gap: 8px; margin-top: 12px; justify-items: stretch; }
+.smt-delete { color: var(--smtui-destructive, #c42b2b); justify-self: start; }
+.smt-shortcode {
+	display: block; margin: 0 0 10px; padding: 10px 12px; overflow-x: auto;
+	background: var(--smtui-muted, #f8f9fb); border: 1px solid var(--smtui-border, #e2e5ec);
+	border-radius: 9px; font-size: 13px; white-space: nowrap;
+}
+[data-smt-copy] { width: 100%; margin-bottom: 10px; justify-content: center; }
+
+/* Status dots in the row head. */
+.smt-dots { display: inline-flex; gap: 6px; align-items: center; padding: 0 8px; flex: none; }
+.smt-dot {
+	appearance: none; display: inline-flex; align-items: center; justify-content: center;
+	width: 26px; height: 26px; padding: 0; margin: 0; border-radius: 50%; border: 1px solid transparent;
+	background: var(--smtui-accent, #eceeff); color: var(--smtui-primary, #3341f5);
+	font-size: 12px; font-weight: 700; cursor: pointer; line-height: 1; min-height: 0;
+}
+.smt-dot:focus-visible { outline: 2px solid var(--smtui-ring, #3341f5); outline-offset: 2px; }
+.smt-dot[data-type="cross"] { background: var(--smtui-destructive-soft, #fdeded); color: var(--smtui-destructive, #c42b2b); }
+.smt-dot[data-type="addon"] { background: var(--smtui-warning-soft, #fff4df); color: var(--smtui-warning, #9a5800); }
+.smt-dot[data-type="text"] { background: var(--smtui-success-soft, #eff8f4); color: var(--smtui-success, #12805c); }
+.smt-dot[data-type="empty"] { background: var(--smtui-muted-hover, #eaecf1); color: var(--smtui-muted-foreground, #6a7183); }
+@media (max-width: 700px) { .smt-dots { display: none; } }
+
+/* Cell editor in the row panel. */
+.smt-cells { margin-top: 16px; }
+.smt-cells__title, .smt-rich__label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 14px; }
+.smt-cells__grid { display: grid; gap: 8px; }
+.smt-cells__line { display: grid; grid-template-columns: minmax(90px, 160px) minmax(140px, 220px) minmax(0, 1fr); gap: 8px; align-items: center; }
+.smt-cells__line [hidden] { display: none; }
+.smt-cells__level { font-size: 13px; font-weight: 500; }
+@media (max-width: 700px) { .smt-cells__line { grid-template-columns: 1fr; } }
+
+/* Small rich text editor. */
+.smt-rich { margin-top: 12px; }
+.smt-rich__hint { margin: 0 0 8px; color: var(--smtui-muted-foreground, #6a7183); font-size: 13px; }
+.smt-rich__toolbar { display: flex; gap: 4px; padding: 6px; border: 1px solid var(--smtui-input, #858c9b); border-bottom: 0; border-radius: 9px 9px 0 0; background: var(--smtui-muted, #f8f9fb); }
+.smt-rich__btn {
+	appearance: none; min-width: 30px; height: 30px; padding: 0 8px; margin: 0; border: 1px solid transparent;
+	border-radius: 6px; background: transparent; color: var(--smtui-foreground, #161a23); cursor: pointer; min-height: 0;
+}
+.smt-rich__btn:hover { background: var(--smtui-muted-hover, #eaecf1); }
+.smt-rich__btn:focus-visible { outline: 2px solid var(--smtui-ring, #3341f5); outline-offset: 1px; }
+.smt-rich__area {
+	min-height: 120px; padding: 10px 12px; border: 1px solid var(--smtui-input, #858c9b); border-radius: 0 0 9px 9px;
+	background: #fff; color: var(--smtui-foreground, #161a23); line-height: 1.5;
+}
+.smt-rich__area:focus { outline: 2px solid var(--smtui-ring, #3341f5); outline-offset: 0; }
+.smt-rich__area p { margin: 0 0 .6em; }
+.smt-rich__area ul { margin: 0 0 .6em 1.2em; list-style: disc; }

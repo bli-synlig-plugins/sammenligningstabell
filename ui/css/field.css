@@ -1,0 +1,133 @@
+/* wpui field@1.4.0 */
+.smtui-admin .smtui-field {
+	margin: 0;
+	min-width: 0;
+}
+
+.smtui-admin .smtui-field[data-orientation="vertical"] {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.smtui-admin .smtui-field[data-orientation="vertical"] + .smtui-field[data-orientation="vertical"] {
+	margin-top: 12px;
+}
+
+.smtui-admin .smtui-field[data-orientation="horizontal"] {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--smtui-space-4);
+	padding: 12px 0;
+}
+
+.smtui-admin .smtui-card__content > .smtui-field[data-orientation="horizontal"]:first-child {
+	padding-top: 0;
+}
+
+/* With a description the text column grows taller than the control. Align both to the top, so
+ * controls in consecutive fields line up with their labels instead of floating in the middle. */
+.smtui-admin .smtui-field[data-orientation="horizontal"]:has(> .smtui-field__text > .smtui-field__description) {
+	align-items: flex-start;
+}
+
+/* A line between fields when one of them is horizontal (a settings row). Two vertical fields
+ * in a row are a form and keep only the space between them. */
+.smtui-admin .smtui-field[data-orientation="horizontal"] + .smtui-field[data-orientation="horizontal"] {
+	border-top: 1px solid var(--smtui-border);
+}
+
+.smtui-admin .smtui-field[data-orientation="horizontal"] + .smtui-field[data-orientation="vertical"] {
+	padding-top: 12px;
+	border-top: 1px solid var(--smtui-border);
+}
+
+.smtui-admin .smtui-field[data-orientation="vertical"] + .smtui-field[data-orientation="horizontal"] {
+	margin-top: 12px;
+	border-top: 1px solid var(--smtui-border);
+}
+
+.smtui-admin .smtui-field__text {
+	min-width: 0;
+	flex: 1 1 0;
+}
+
+.smtui-admin .smtui-field__labelrow {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--smtui-space-2);
+}
+
+.smtui-admin .smtui-field__control {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+}
+
+.smtui-admin .smtui-field[data-orientation="horizontal"] .smtui-field__control {
+	/* Fixed width, so controls in consecutive rows share one edge however long the text is. */
+	flex: 0 0 280px;
+	width: 280px;
+	max-width: 50%;
+}
+
+/* align => end: the control takes only its own width and sits at the end of the row (a Switch). */
+.smtui-admin .smtui-field[data-orientation="horizontal"][data-align="end"] .smtui-field__control {
+	flex: 0 0 auto;
+	width: auto;
+	max-width: 50%;
+	align-items: flex-end;
+}
+
+.smtui-admin .smtui-field[data-orientation="vertical"] .smtui-field__control {
+	width: 100%;
+}
+
+.smtui-admin .smtui-field__description {
+	margin: 2px 0 0;
+	overflow-wrap: anywhere;
+	color: var(--smtui-muted-foreground);
+	font-size: var(--smtui-text-muted-size);
+	font-weight: 400;
+	line-height: var(--smtui-text-muted-line);
+}
+
+/* Long code (shortcodes, hook names) wraps instead of pushing the card wider. */
+.smtui-admin .smtui-field__description code,
+.smtui-admin .smtui-field__description .smtui-code {
+	overflow-wrap: anywhere;
+	white-space: normal;
+}
+
+.smtui-admin .smtui-field__error {
+	margin: 0;
+	color: var(--smtui-destructive);
+	font-size: var(--smtui-text-muted-size);
+	font-weight: 400;
+	line-height: var(--smtui-text-muted-line);
+}
+
+.smtui-admin .smtui-field__counter {
+	color: var(--smtui-muted-foreground);
+	font-size: var(--smtui-text-muted-size);
+	font-weight: 400;
+	line-height: var(--smtui-text-muted-line);
+	white-space: nowrap;
+}
+
+@media (max-width: 782px) {
+	.smtui-admin .smtui-field[data-orientation="horizontal"] {
+		flex-direction: column;
+		align-items: stretch;
+		gap: var(--smtui-space-2);
+	}
+
+	.smtui-admin .smtui-field[data-orientation="horizontal"] .smtui-field__control {
+		flex-basis: auto;
+		width: 100%;
+		max-width: none;
+	}
+}

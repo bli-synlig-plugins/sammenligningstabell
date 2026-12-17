@@ -1,0 +1,55 @@
+/* wpui core@1.7.0 */
+/* Reset inside the shell. Component rules stay at (0, 2, 0) or higher. */
+
+.smtui-admin,
+.smtui-admin *,
+.smtui-admin *::before,
+.smtui-admin *::after {
+	box-sizing: border-box;
+}
+
+.smtui-admin .smtui-app h1,
+.smtui-admin .smtui-app h2,
+.smtui-admin .smtui-app h3,
+.smtui-admin .smtui-card h1,
+.smtui-admin .smtui-card h2,
+.smtui-admin .smtui-card h3 {
+	margin: 0;
+	padding: 0;
+	color: var(--smtui-foreground);
+	font-family: inherit;
+}
+
+.smtui-admin .smtui-app h1,
+.smtui-admin .smtui-h1 {
+	font-size: var(--smtui-text-h1-size);
+	font-weight: 400;
+	line-height: var(--smtui-text-h1-line);
+}
+
+.smtui-admin .smtui-sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.smtui-admin :focus-visible {
+	outline: 2px solid var(--smtui-ring);
+	outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.smtui-admin,
+	.smtui-admin * {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}

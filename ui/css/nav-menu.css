@@ -1,0 +1,333 @@
+/* wpui nav-menu@1.1.0 */
+/*
+ * Nav Menu. Specificity targets: component rules (0,2,0) or more, state rules (0,3,0) or more.
+ * WP's common.css sets colour, underline and box-shadow on links and a margin on list items, so
+ * every property that matters is written out here.
+ */
+.smtui-admin .smtui-nav-menu {
+	position: relative;
+	margin: 0;
+	padding: 0;
+	font-family: inherit;
+}
+
+.smtui-admin .smtui-nav-menu .smtui-nav-menu__list {
+	display: flex;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.smtui-admin .smtui-nav-menu .smtui-nav-menu__item {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.smtui-admin .smtui-nav-menu .smtui-nav-menu__link {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	box-sizing: border-box;
+	margin: 0;
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+	color: var(--smtui-subtle-foreground);
+	font-family: inherit;
+	font-size: var(--smtui-text-label-size);
+	font-weight: 500;
+	line-height: var(--smtui-text-label-line);
+	text-decoration: none;
+	white-space: nowrap;
+	border-radius: var(--smtui-radius-control);
+	outline: none;
+	cursor: pointer;
+	transition: color var(--smtui-duration-fast) ease, background-color var(--smtui-duration-fast) ease;
+}
+
+.smtui-admin .smtui-nav-menu .smtui-nav-menu__link .smtui-icon {
+	flex: none;
+	width: 16px;
+	height: 16px;
+}
+
+.smtui-admin .smtui-nav-menu .smtui-nav-menu__link:hover {
+	color: var(--smtui-foreground);
+	text-decoration: none;
+}
+
+.smtui-admin .smtui-nav-menu .smtui-nav-menu__link:focus,
+.smtui-admin .smtui-nav-menu .smtui-nav-menu__heading-link:focus {
+	box-shadow: none;
+}
+
+.smtui-admin .smtui-nav-menu .smtui-nav-menu__link:focus-visible,
+.smtui-admin .smtui-nav-menu .smtui-nav-menu__heading-link:focus-visible,
+.smtui-admin .smtui-nav-menu .smtui-nav-menu__toggle:focus-visible {
+	outline: 2px solid var(--smtui-ring);
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+.smtui-admin .smtui-nav-menu .smtui-nav-menu__link .smtui-badge {
+	flex: none;
+}
+
+/* Navbar: one row that scrolls sideways, never wraps. nav-menu.js sets data-overflow on the root. */
+.smtui-admin .smtui-nav-menu[data-layout="navbar"] {
+	background: var(--smtui-card);
+	border-bottom: 1px solid var(--smtui-border);
+}
+
+.smtui-admin .smtui-nav-menu[data-layout="navbar"] .smtui-nav-menu__list {
+	gap: 4px;
+	padding: 0 12px;
+	overflow-x: auto;
+	overflow-y: hidden;
+	overscroll-behavior-x: contain;
+	scrollbar-width: none;
+}
+
+.smtui-admin .smtui-nav-menu[data-layout="navbar"] .smtui-nav-menu__list::-webkit-scrollbar {
+	display: none;
+}
+
+.smtui-admin .smtui-nav-menu[data-layout="navbar"] .smtui-nav-menu__item {
+	flex: none;
+}
+
+.smtui-admin .smtui-nav-menu[data-layout="navbar"] .smtui-nav-menu__link {
+	height: 44px;
+	padding: 0 12px;
+	border-radius: 0;
+}
+
+.smtui-admin .smtui-nav-menu[data-layout="navbar"] .smtui-nav-menu__link:focus-visible {
+	outline-offset: -4px;
+	border-radius: var(--smtui-radius-control);
+}
+
+.smtui-admin .smtui-nav-menu[data-layout="navbar"] .smtui-nav-menu__link[aria-current="page"] {
+	color: var(--smtui-primary);
+	font-weight: 600;
+}
+
+.smtui-admin .smtui-nav-menu[data-layout="navbar"] .smtui-nav-menu__link[aria-current="page"]::after {
+	content: "";
+	position: absolute;
+	right: 8px;
+	bottom: -1px;
+	left: 8px;
+	height: 2px;
+	border-radius: 2px 2px 0 0;
+	background: var(--smtui-primary);
+}
+
+.smtui-admin .smtui-nav-menu[data-overflow~="end"]::after,
+.smtui-admin .smtui-nav-menu[data-overflow~="start"]::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: 1px;
+	z-index: 1;
+	width: 32px;
+	pointer-events: none;
+}
+
+.smtui-admin .smtui-nav-menu[data-overflow~="end"]::after {
+	right: 0;
+	background: linear-gradient(to left, var(--smtui-card), transparent);
+}
+
+.smtui-admin .smtui-nav-menu[data-overflow~="start"]::before {
+	left: 0;
+	background: linear-gradient(to right, var(--smtui-card), transparent);
+}
+
+/* Sidebar: a white panel, groups with a title, filled background on the current link. A card below 960px (a menu that opens under the button), and a column with a border towards the content from 960px. */
+.smtui-admin .smtui-nav-menu[data-layout="sidebar"] .smtui-nav-menu__panel {
+	box-sizing: border-box;
+	padding: 8px;
+	border: 1px solid var(--smtui-border);
+	border-radius: var(--smtui-radius-card);
+	background: var(--smtui-card);
+}
+
+.smtui-admin .smtui-nav-menu[data-layout="sidebar"] .smtui-nav-menu__list {
+	flex-direction: column;
+	gap: 2px;
+}
+
+.smtui-admin .smtui-nav-menu[data-layout="sidebar"] .smtui-nav-menu__group + .smtui-nav-menu__group {
+	margin-top: 20px;
+}
+
+.smtui-admin .smtui-nav-menu .smtui-nav-menu__heading {
+	margin: 0 0 6px;
+	padding: 0 12px;
+	color: var(--smtui-subtle-foreground);
+	font-family: inherit;
+	font-size: var(--smtui-text-small-size);
+	font-weight: 600;
+	line-height: var(--smtui-text-small-line);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.smtui-admin .smtui-nav-menu .smtui-nav-menu__heading .smtui-nav-menu__heading-link {
+	display: block;
+	margin: 0 -12px;
+	padding: 6px 12px;
+	border-radius: var(--smtui-radius-control);
+	box-shadow: none;
+	color: inherit;
+	text-decoration: none;
+	outline: none;
+	transition: color var(--smtui-duration-fast) ease, background-color var(--smtui-duration-fast) ease;
+}
+
+.smtui-admin .smtui-nav-menu .smtui-nav-menu__heading .smtui-nav-menu__heading-link:hover {
+	background: var(--smtui-muted-hover);
+	color: var(--smtui-foreground);
+}
+
+.smtui-admin .smtui-nav-menu .smtui-nav-menu__heading .smtui-nav-menu__heading-link[aria-current="page"] {
+	color: var(--smtui-foreground);
+	font-weight: 700;
+}
+
+.smtui-admin .smtui-nav-menu[data-layout="sidebar"] .smtui-nav-menu__link {
+	min-height: 36px;
+	padding: 6px 12px;
+	white-space: normal;
+}
+
+.smtui-admin .smtui-nav-menu[data-layout="sidebar"] .smtui-nav-menu__link .smtui-badge {
+	margin-left: auto;
+}
+
+.smtui-admin .smtui-nav-menu[data-layout="sidebar"] .smtui-nav-menu__link:hover {
+	background: var(--smtui-muted-hover);
+}
+
+.smtui-admin .smtui-nav-menu[data-layout="sidebar"] .smtui-nav-menu__link[aria-current="page"],
+.smtui-admin .smtui-nav-menu[data-layout="sidebar"] .smtui-nav-menu__link[aria-current="location"] {
+	background: var(--smtui-accent);
+	color: var(--smtui-primary);
+	font-weight: 600;
+}
+
+/* Hidden until nav-menu.js shows it: without script the whole list stays open. */
+.smtui-admin .smtui-nav-menu .smtui-nav-menu__toggle {
+	display: none;
+}
+
+.smtui-admin .smtui-nav-menu .smtui-nav-menu__toggle[hidden] {
+	display: none;
+}
+
+.smtui-admin .smtui-nav-menu .smtui-nav-menu__panel[hidden] {
+	display: none;
+}
+
+.smtui-admin .smtui-nav-menu .smtui-nav-menu__toggle:not([hidden]) {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	box-sizing: border-box;
+	width: 100%;
+	height: 44px;
+	margin: 0;
+	padding: 0 12px;
+	border: 1px solid var(--smtui-input);
+	border-radius: var(--smtui-radius-control);
+	background: var(--smtui-card);
+	box-shadow: none;
+	color: var(--smtui-foreground);
+	font-family: inherit;
+	font-size: var(--smtui-text-label-size);
+	font-weight: 500;
+	line-height: var(--smtui-text-label-line);
+	text-align: left;
+	cursor: pointer;
+	outline: none;
+}
+
+.smtui-admin .smtui-nav-menu .smtui-nav-menu__toggle:not([hidden]):hover {
+	border-color: var(--smtui-input-hover);
+}
+
+.smtui-admin .smtui-nav-menu .smtui-nav-menu__toggle-text {
+	display: flex;
+	gap: 6px;
+	min-width: 0;
+}
+
+.smtui-admin .smtui-nav-menu .smtui-nav-menu__toggle-prefix {
+	color: var(--smtui-subtle-foreground);
+	font-weight: 400;
+}
+
+.smtui-admin .smtui-nav-menu .smtui-nav-menu__toggle .smtui-icon {
+	flex: none;
+	width: 16px;
+	height: 16px;
+}
+
+.smtui-admin .smtui-nav-menu[data-layout="sidebar"][data-collapse="true"][data-collapsed="true"] .smtui-nav-menu__panel {
+	margin-top: 8px;
+}
+
+@media (min-width: 960px) {
+	/* A column: white, with a border only towards the content. */
+	.smtui-admin .smtui-nav-menu[data-layout="sidebar"] .smtui-nav-menu__panel {
+		height: 100%;
+		padding: 16px 8px;
+		border-width: 0 1px 0 0;
+		border-radius: 0;
+	}
+}
+
+@media (max-width: 782px) {
+	.smtui-admin .smtui-nav-menu[data-layout="navbar"] .smtui-nav-menu__link {
+		height: 48px;
+		padding: 0 10px;
+	}
+
+	.smtui-admin .smtui-nav-menu[data-layout="sidebar"] .smtui-nav-menu__link {
+		min-height: 44px;
+	}
+
+	.smtui-admin .smtui-nav-menu[data-layout="sidebar"] .smtui-nav-menu__heading-link {
+		min-height: 44px;
+		box-sizing: border-box;
+		display: flex;
+		align-items: center;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.smtui-admin .smtui-nav-menu .smtui-nav-menu__link,
+	.smtui-admin .smtui-nav-menu .smtui-nav-menu__heading .smtui-nav-menu__heading-link {
+		transition: none;
+	}
+}
+
+@media (forced-colors: active) {
+	.smtui-admin .smtui-nav-menu .smtui-nav-menu__link[aria-current="page"],
+	.smtui-admin .smtui-nav-menu .smtui-nav-menu__link[aria-current="location"] {
+		outline: 2px solid CanvasText;
+		outline-offset: -2px;
+	}
+
+	.smtui-admin .smtui-nav-menu .smtui-nav-menu__heading .smtui-nav-menu__heading-link[aria-current="page"] {
+		text-decoration: underline;
+	}
+
+	.smtui-admin .smtui-nav-menu[data-layout="navbar"] .smtui-nav-menu__link[aria-current="page"]::after {
+		background: CanvasText;
+	}
+}

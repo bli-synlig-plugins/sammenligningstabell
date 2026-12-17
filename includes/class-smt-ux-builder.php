@@ -1,0 +1,61 @@
+<?php
+/**
+ * Flatsome UX Builder element.
+ *
+ * @package Sammenligningstabell
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+class SMT_Ux_Builder {
+
+	public static function init(): void {
+		add_action( 'ux_builder_setup', array( __CLASS__, 'register' ) );
+	}
+
+	public static function register(): void {
+		if ( ! function_exists( 'add_ux_builder_shortcode' ) ) {
+			return;
+		}
+
+		add_ux_builder_shortcode(
+			'sammenligningstabell',
+			array(
+				'name'     => __( 'Comparison table', 'sammenligningstabell' ),
+				'category' => __( 'Content', 'sammenligningstabell' ),
+				'icon'     => 'dashicons-editor-table',
+				'info'     => __( 'Compare levels in a table with expandable rows.', 'sammenligningstabell' ),
+				'wrap'     => false,
+				'options'  => array(
+					'innhold_options'  => array(
+						'type'    => 'group',
+						'heading' => __( 'Content', 'sammenligningstabell' ),
+						'options' => array(
+							'id' => array(
+								'type'        => 'select',
+								'heading'     => __( 'Table', 'sammenligningstabell' ),
+								'description' => __( 'Tables are made under Comparison tables in the admin menu.', 'sammenligningstabell' ),
+								'default'     => '',
+								'options'     => SMT_Repository::select_options(),
+							),
+						),
+					),
+					'advanced_options' => array(
+						'type'    => 'group',
+						'heading' => __( 'Advanced', 'sammenligningstabell' ),
+						'options' => array(
+							'class' => array(
+								'type'       => 'textfield',
+								'heading'    => __( 'Class', 'sammenligningstabell' ),
+								'default'    => '',
+								'full_width' => true,
+							),
+						),
+					),
+				),
+			)
+		);
+	}
+}
