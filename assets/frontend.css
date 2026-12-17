@@ -53,7 +53,7 @@
 	display: flex;
 	align-items: center;
 	justify-content: flex-end;
-	padding: 10px;
+	padding: 10px 4px;
 }
 .smt__head {
 	scroll-snap-align: start;
@@ -74,19 +74,22 @@
 .smt__head-label { overflow-wrap: normal; word-break: normal; hyphens: none; text-wrap: balance; }
 .smt__head-icon { width: 24px; height: 24px; flex: none; }
 
-.smt__nav { display: flex; gap: 6px; }
+.smt__nav { display: flex; gap: 4px; }
 .smt__nav[hidden] { display: none; }
 .smt__arrow {
 	appearance: none;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	width: 28px;
-	height: 28px;
-	padding: 0;
+	/* 44x44 touch target; the visible circle is the inner 30px (content-box). */
+	box-sizing: border-box;
+	width: 44px;
+	height: 44px;
+	padding: 7px;
 	margin: 0;
 	border: 0;
 	border-radius: 50%;
+	background-clip: content-box;
 	background: color-mix(in srgb, var(--smt-header-text, #fff) 18%, transparent);
 	color: var(--smt-header-text, #fff);
 	cursor: pointer;
@@ -94,7 +97,7 @@
 	min-height: 0;
 	box-shadow: none;
 }
-.smt__arrow:hover:not(:disabled) { background: color-mix(in srgb, var(--smt-header-text, #fff) 32%, transparent); }
+.smt__arrow:hover:not(:disabled) { background: color-mix(in srgb, var(--smt-header-text, #fff) 32%, transparent); background-clip: content-box; }
 .smt__arrow:focus-visible { outline: 2px solid var(--smt-header-text, #fff); outline-offset: 2px; }
 .smt__arrow:disabled { opacity: .4; cursor: default; }
 
