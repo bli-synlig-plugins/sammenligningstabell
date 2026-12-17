@@ -65,7 +65,6 @@
 	padding: 14px 8px;
 	min-height: 64px;
 	text-align: center;
-	border-left: 2px solid var(--smt-gap, #fff);
 	font-weight: 700;
 	font-size: 14px;
 	line-height: 1.25;
@@ -110,7 +109,7 @@
 	display: flex;
 	align-items: center;
 	background: var(--smt-label-bg, #fff);
-	border-bottom: 1px solid var(--smt-line, #ececec);
+	border-bottom: 1px solid var(--smt-line, #e1e8ec);
 	min-height: 60px;
 }
 .smt__label-text {
@@ -152,16 +151,24 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	padding: 8px 8px;
+	padding: 8px;
 	min-height: 60px;
 	text-align: center;
-	background: var(--smt-cell-bg, #e8f2f7);
-	border-left: 2px solid var(--smt-gap, #fff);
-	border-bottom: 2px solid var(--smt-gap, #fff);
+	background: var(--smt-cell-bg, #fff);
+	border-bottom: 1px solid var(--smt-line, #e1e8ec);
 }
 .smt-cell { display: inline-flex; align-items: center; justify-content: center; }
-.smt-cell--check { color: var(--smt-check, #009ab2); }
-.smt-cell--cross { color: var(--smt-cross, #ed1b2e); }
+.smt-mark-wrap {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+}
+.smt-cell--check .smt-mark-wrap { color: var(--smt-check, #009ab2); background: color-mix(in srgb, var(--smt-check, #009ab2) 16%, #fff); }
+.smt-cell--cross .smt-mark-wrap { color: var(--smt-cross, #ed1b2e); background: color-mix(in srgb, var(--smt-cross, #ed1b2e) 14%, #fff); }
+.smt-mark { width: 17px; height: 17px; }
 .smt-cell--addon { color: var(--smt-addon, #009ab2); font-weight: 500; }
 .smt-cell--text { color: var(--smt-value, #009ab2); font-weight: 500; font-size: 14px; line-height: 1.25; }
 .smt-cell--empty { color: var(--smt-value, #009ab2); opacity: .8; }
@@ -174,11 +181,14 @@
 	width: var(--smt-view-w, 100cqw);
 	max-width: 100cqw;
 	background: var(--smt-label-bg, #fff);
-	border-bottom: 1px solid var(--smt-line, #ececec);
+	border-bottom: 1px solid var(--smt-line, #e1e8ec);
 	z-index: 1;
 }
 .smt__panel[hidden] { display: none; }
 .smt__panel-inner { padding: 14px 14px 6px 12px; line-height: 1.55; }
+.smt__panel-inner { padding-bottom: 8px; }
+/* Comfortable line length: about 70 characters. */
+.smt__panel-inner > * { max-width: 70ch; }
 .smt__panel-inner > :first-child { margin-top: 0; }
 .smt__panel-inner > :last-child { margin-bottom: 12px; }
 

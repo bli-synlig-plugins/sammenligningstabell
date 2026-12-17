@@ -51,8 +51,7 @@ class SMT_Frontend {
 			'--smt-text'        => $s['color_text'],
 			'--smt-label-bg'    => $s['color_label_bg'],
 			'--smt-cell-bg'     => $s['color_cell_bg'],
-			'--smt-gap'         => $s['color_border'],
-			'--smt-line'        => $s['color_line'],
+						'--smt-line'        => $s['color_line'],
 			'--smt-radius'      => (int) $s['radius'] . 'px',
 			'--smt-n'           => (string) $levels,
 		);
@@ -71,9 +70,9 @@ class SMT_Frontend {
 	private static function cell( array $cell, array $s ): string {
 		switch ( $cell['t'] ) {
 			case 'check':
-				return '<span class="smt-cell smt-cell--check">' . self::mark( 'check' ) . '<span class="smt-sr">' . esc_html( $s['sr_check'] ) . '</span></span>';
+				return '<span class="smt-cell smt-cell--check"><span class="smt-mark-wrap">' . self::mark( 'check' ) . '</span>' . '<span class="smt-sr">' . esc_html( $s['sr_check'] ) . '</span></span>';
 			case 'cross':
-				return '<span class="smt-cell smt-cell--cross">' . self::mark( 'cross' ) . '<span class="smt-sr">' . esc_html( $s['sr_cross'] ) . '</span></span>';
+				return '<span class="smt-cell smt-cell--cross"><span class="smt-mark-wrap">' . self::mark( 'cross' ) . '</span>' . '<span class="smt-sr">' . esc_html( $s['sr_cross'] ) . '</span></span>';
 			case 'addon':
 				$text = '' !== $cell['v'] ? $cell['v'] : $s['addon_label'];
 				return '<span class="smt-cell smt-cell--addon">' . esc_html( $text ) . '</span>';
@@ -85,7 +84,7 @@ class SMT_Frontend {
 
 	private static function mark( string $type ): string {
 		$d = 'check' === $type ? '<path d="M20 6 9 17l-5-5"></path>' : '<path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>';
-		return '<svg class="smt-mark" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $d . '</svg>';
+		return '<svg class="smt-mark" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $d . '</svg>';
 	}
 
 	public static function render( int $id, string $extra_class = '' ): string {
