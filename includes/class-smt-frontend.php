@@ -19,6 +19,10 @@ class SMT_Frontend {
 	public static function register_assets(): void {
 		wp_register_style( 'smt-frontend', SMT_PLUGIN_URL . 'assets/frontend.css', array(), SMT_VERSION );
 		wp_register_script( 'smt-frontend', SMT_PLUGIN_URL . 'assets/frontend.js', array(), SMT_VERSION, true );
+		if ( self::in_builder() ) {
+			wp_enqueue_style( 'smt-frontend' );
+			wp_enqueue_script( 'smt-frontend' );
+		}
 	}
 
 	/**
@@ -102,8 +106,9 @@ class SMT_Frontend {
 
 		wp_enqueue_style( 'smt-frontend' );
 		wp_enqueue_script( 'smt-frontend' );
+		$h_assets = self::inline_assets();
 
-		$h  = '<div class="' . esc_attr( trim( 'smt ' . $extra_class ) ) . '" style="' . esc_attr( self::style_vars( $s, $n ) ) . '" data-smt-table data-levels="' . esc_attr( (string) $n ) . '">';
+		$h  = $h_assets . '<div class="' . esc_attr( trim( 'smt ' . $extra_class ) ) . '" style="' . esc_attr( self::style_vars( $s, $n ) ) . '" data-smt-table data-levels="' . esc_attr( (string) $n ) . '">';
 		$h .= '<div class="smt__frame">';
 		$h .= '<div class="smt__scroller" data-smt-scroller tabindex="0" role="region" aria-label="' . esc_attr( $title ) . '">';
 		$h .= '<div class="smt__grid" role="table" aria-label="' . esc_attr( $title ) . '">';
@@ -155,6 +160,28 @@ class SMT_Frontend {
 		$h .= '<div class="smt__fade" aria-hidden="true"></div>';
 		$h .= '</div></div>';
 		return $h;
+	}
+
+	/**
+	 * UX Builder renders the element through its own request, where enqueued assets are never printed.
+	 * Print the stylesheet and script next to the table, once per request.
+	 */
+	private static function inline_assets(): string {
+		static $done = false;
+		if ( $done || ! self::in_builder() ) {
+			return '';
+		}
+		$done = true;
+		return '<link rel="stylesheet" href="' . esc_url( SMT_PLUGIN_URL . 'assets/frontend.css?ver=' . SMT_VERSION ) . '" />'
+			. '<script src="' . esc_url( SMT_PLUGIN_URL . 'assets/frontend.js?ver=' . SMT_VERSION ) . '"></script>';
+	}
+
+	public static function in_builder(): bool {
+		if ( function_exists( 'ux_builder_is_active' ) && ux_builder_is_active() ) {
+			return true;
+		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		return isset( $_GET['app'] ) && 'uxbuilder' === sanitize_key( wp_unslash( $_GET['app'] ) ) || ( wp_doing_ajax() && isset( $_REQUEST['action'] ) && 0 === strpos( (string) $_REQUEST['action'], 'ux_builder' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	}
 
 	private static function arrow( string $dir ): string {

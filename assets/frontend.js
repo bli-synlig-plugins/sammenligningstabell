@@ -41,6 +41,10 @@
 			var scrollable = max > 2;
 			// The explanation panels follow the visible width, not the full grid.
 			root.style.setProperty('--smt-view-w', scroller.clientWidth + 'px');
+			var head = scroller.querySelector('.smt__corner');
+			root.style.setProperty('--smt-head-h', (head ? head.offsetHeight : 0) + 'px');
+			// The label column can be wider than its minimum; snapping must stop right after it.
+			root.style.setProperty('--smt-label-px', (head ? head.offsetWidth : 0) + 'px');
 			if (nav) {
 				nav.hidden = !scrollable;
 			}
@@ -84,6 +88,9 @@
 	} else {
 		scan();
 	}
-	// UX Builder re-renders elements in its preview.
+	// UX Builder replaces elements in its preview without a page load.
 	document.addEventListener('smt:init', scan);
+	if (window.MutationObserver) {
+		new MutationObserver(function () { scan(); }).observe(document.documentElement, { childList: true, subtree: true });
+	}
 }());
