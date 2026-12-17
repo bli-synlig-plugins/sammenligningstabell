@@ -2,7 +2,7 @@
 
 WordPress-plugin for sammenligningstabeller (forsikring m.m.) med nivåkolonner, utvidbare rader, horisontal scroll på smale skjermer, shortcode og Flatsome UX Builder-element.
 
-**Versjon:** 1.2.0 · **Forfatter:** Benjamin Pedersen
+**Versjon:** 1.3.0 · **Forfatter:** Benjamin Pedersen
 
 ## Krav
 
@@ -26,7 +26,7 @@ Menypunktet **Comparison tables** bruker komponenter fra [kodekassa-ui](https://
 - **Rows**: etikett, forklaring med rik tekst (fet, kursiv, liste, lenke) og en verdi per nivå:
   Check, Cross, Add-on, Text/price eller Empty. Prikkene i radhodet viser status og kan klikkes for å bytte.
 - **Duplicate table**, **Delete table** og en shortcode-boks.
-- **Settings**: farger (standardverdier er fargesett A, WCAG AA-kontrast), tekst for tillegg og tomme celler, skjermlesertekst for check/cross, antall synlige kolonner på mobil og desktop, og kantlinje under tabellhodet (av/på, farge og tykkelse), hjørneavrunding og om nivåbilder skal bli hvite.
+- **Settings**: farger (standardverdier er fargesett A, WCAG AA-kontrast), tekst for tillegg og tomme celler, skjermlesertekst for check/cross, antall synlige kolonner på mobil og desktop, og sticky tabellhode (av/på, med velger for sitt eget fixed/sticky sidehode) og kantlinje under tabellhodet (av/på, farge og tykkelse), hjørneavrunding og om nivåbilder skal bli hvite.
 
 ## Frontend
 
@@ -64,3 +64,7 @@ assets/admin.{css,js}           Cellemeny, statusprikker, rik tekst
 assets/frontend.{css,js}        Tabell, scroll og utvidbare rader
 ui/                             kodekassa-ui (generert, rediger ikke for hånd)
 ```
+
+## Sticky tabellhode
+
+Slå på «Sticky header» under Settings. Tabellhodet (med pilknappene) står da fast øverst i vinduet mens du scroller forbi tabellen, og første kolonne og pilnavigasjon fungerer som før. Pluginet måler høyden på et fast/sticky sidehode via CSS-selektoren i «Theme header selector» (standard `header#header .header-wrapper`, passer Flatsome) og på WordPress-adminbaren når den er synlig og fast. Merk: `position: sticky` virker ikke hvis en forelder til tabellen har `overflow: hidden/auto`.

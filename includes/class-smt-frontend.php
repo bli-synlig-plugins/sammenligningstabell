@@ -109,7 +109,7 @@ class SMT_Frontend {
 		$h_assets = self::inline_assets();
 
 		$classes = trim( 'smt ' . ( ! empty( $s['icon_white'] ) ? 'smt--white-icons ' : '' ) . $extra_class );
-		$h       = $h_assets . '<div class="' . esc_attr( $classes ) . '" style="' . esc_attr( self::style_vars( $s, $n ) ) . '" data-smt-table data-levels="' . esc_attr( (string) $n ) . '">';
+		$h       = $h_assets . '<div class="' . esc_attr( $classes ) . '" style="' . esc_attr( self::style_vars( $s, $n ) ) . '" data-smt-table data-levels="' . esc_attr( (string) $n ) . '"' . ( ! empty( $s['sticky_header'] ) ? ' data-smt-sticky="' . esc_attr( (string) $s['sticky_selector'] ) . '"' : '' ) . '>';
 		$h .= '<div class="smt__frame">';
 		$h .= '<div class="smt__scroller" data-smt-scroller tabindex="0" role="region" aria-label="' . esc_attr( $title ) . '">';
 		$h .= '<div class="smt__grid" role="table" aria-label="' . esc_attr( $title ) . '">';

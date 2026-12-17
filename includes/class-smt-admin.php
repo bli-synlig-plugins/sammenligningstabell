@@ -68,6 +68,8 @@ class SMT_Admin {
 			'addon_label'     => 'text',
 			'empty_label'     => 'text',
 			'icon_white'      => 'bool',
+			'sticky_header'       => 'bool',
+			'sticky_selector'     => 'text',
 			'header_border'       => 'bool',
 			'header_border_width' => 'int',
 			'sr_check'        => 'text',
@@ -710,6 +712,34 @@ class SMT_Admin {
 							'name'       => 'icon_white',
 							'checked'    => ! empty( $s['icon_white'] ),
 							'data_field' => 'icon_white',
+						)
+					)
+				)
+				. smtui_field(
+					array(
+						'label'       => __( 'Sticky header', 'sammenligningstabell' ),
+						'description' => __( 'Keeps the level headers (and scroll buttons) at the top of the screen while the table scrolls past.', 'sammenligningstabell' ),
+					),
+					smtui_switch(
+						array(
+							'aria_label' => __( 'Sticky header', 'sammenligningstabell' ),
+							'name'       => 'sticky_header',
+							'checked'    => ! empty( $s['sticky_header'] ),
+							'data_field' => 'sticky_header',
+						)
+					)
+				)
+				. smtui_field(
+					array(
+						'label'       => __( 'Theme header selector', 'sammenligningstabell' ),
+						'description' => __( 'CSS selector of a fixed or sticky site header. Its height, and the admin bar when visible, is kept free above the table header. Default fits Flatsome.', 'sammenligningstabell' ),
+					),
+					smtui_input(
+						array(
+							'type'       => 'text',
+							'name'       => 'sticky_selector',
+							'value'      => (string) $s['sticky_selector'],
+							'data_field' => 'sticky_selector',
 						)
 					)
 				)
