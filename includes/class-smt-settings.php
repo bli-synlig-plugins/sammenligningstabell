@@ -24,9 +24,8 @@ class SMT_Settings {
 			'color_value'       => '#009ab2',
 			'color_text'        => '#333333',
 			'color_label_bg'    => '#ffffff',
-			'color_cell_bg'     => '#e8f2f7',
-			'color_border'      => '#ffffff',
-			'color_line'        => '#ececec',
+			'color_cell_bg'     => '#ffffff',
+			'color_line'        => '#e1e8ec',
 			'icon_white'        => 1,
 			'radius'            => 0,
 			'addon_label'       => 'Tillägg',
@@ -51,9 +50,8 @@ class SMT_Settings {
 			'color_value'       => array( __( 'Text values', 'sammenligningstabell' ), __( 'Prices and amounts in cells.', 'sammenligningstabell' ) ),
 			'color_text'        => array( __( 'Body text', 'sammenligningstabell' ), __( 'Row labels and descriptions.', 'sammenligningstabell' ) ),
 			'color_label_bg'    => array( __( 'Label column background', 'sammenligningstabell' ), __( 'The first, fixed column.', 'sammenligningstabell' ) ),
-			'color_cell_bg'     => array( __( 'Cell background', 'sammenligningstabell' ), __( 'The level columns.', 'sammenligningstabell' ) ),
-			'color_border'      => array( __( 'Cell gap', 'sammenligningstabell' ), __( 'The line between level cells.', 'sammenligningstabell' ) ),
-			'color_line'        => array( __( 'Row divider', 'sammenligningstabell' ), __( 'The line under each row label.', 'sammenligningstabell' ) ),
+			'color_cell_bg'     => array( __( 'Cell background', 'sammenligningstabell' ), __( 'The level cells. White gives the cleanest look.', 'sammenligningstabell' ) ),
+			'color_line'        => array( __( 'Row divider', 'sammenligningstabell' ), __( 'The thin line between rows.', 'sammenligningstabell' ) ),
 		);
 	}
 
