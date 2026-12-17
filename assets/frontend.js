@@ -112,12 +112,120 @@
 		if (next) {
 			next.addEventListener('click', function () { step(1); });
 		}
+		// Sticky header (optional): a clone of the header row that follows the viewport.
+		var stickySel = root.getAttribute('data-smt-sticky');
+		if (stickySel !== null) {
+			setupSticky(root, scroller, prev, next, stickySel);
+		}
+
 		scroller.addEventListener('scroll', update, { passive: true });
 		window.addEventListener('resize', update);
 		if (window.ResizeObserver) {
 			new ResizeObserver(update).observe(scroller);
 		}
 		update();
+	}
+
+	// Height that is already taken at the top of the screen: admin bar and fixed/sticky theme header.
+	function topOffset(selector) {
+		var offset = 0;
+		var bar = document.getElementById('wpadminbar');
+		if (bar && window.getComputedStyle(bar).position === 'fixed') {
+			offset = bar.getBoundingClientRect().bottom;
+		}
+		var header = null;
+		if (selector) {
+			try { header = document.querySelector(selector); } catch (e) { header = null; }
+		}
+		if (header) {
+			var pos = window.getComputedStyle(header).position;
+			var rect = header.getBoundingClientRect();
+			if ((pos === 'fixed' || pos === 'sticky') && rect.bottom > 0) {
+				offset = Math.max(offset, rect.bottom);
+			}
+		}
+		return Math.max(0, Math.round(offset));
+	}
+
+	function setupSticky(root, scroller, prev, next, selector) {
+		var headRow = scroller.querySelector('.smt__row--head');
+		var frame = root.querySelector('.smt__frame');
+		if (!headRow || !frame) {
+			return;
+		}
+		var wrap = document.createElement('div');
+		wrap.className = 'smt__frame smt__sticky';
+		wrap.setAttribute('aria-hidden', 'true');
+		var grid = document.createElement('div');
+		grid.className = 'smt__sticky-grid';
+		var cells = headRow.children;
+		for (var i = 0; i < cells.length; i++) {
+			var copy = cells[i].cloneNode(true);
+			copy.removeAttribute('role');
+			var sr = copy.querySelectorAll('.smt-sr');
+			for (var k = 0; k < sr.length; k++) {
+				sr[k].parentNode.removeChild(sr[k]);
+			}
+			var btns = copy.querySelectorAll('button');
+			for (var m = 0; m < btns.length; m++) {
+				btns[m].tabIndex = -1;
+				btns[m].removeAttribute('data-smt-prev');
+				btns[m].removeAttribute('data-smt-next');
+			}
+			grid.appendChild(copy);
+		}
+		wrap.appendChild(grid);
+		root.insertBefore(wrap, frame);
+
+		var arrows = wrap.querySelectorAll('.smt__arrow');
+		var cloneNav = wrap.querySelector('[data-smt-nav]');
+		if (cloneNav) {
+			cloneNav.removeAttribute('data-smt-nav');
+		}
+		if (arrows[0] && prev) {
+			arrows[0].addEventListener('click', function () { prev.click(); });
+		}
+		if (arrows[1] && next) {
+			arrows[1].addEventListener('click', function () { next.click(); });
+		}
+
+		var queued = false;
+		function sync() {
+			queued = false;
+			var offset = topOffset(selector);
+			var head = scroller.querySelector('.smt__corner');
+			var h = head ? head.offsetHeight : 0;
+			root.style.setProperty('--smt-sticky-top', offset + 'px');
+			wrap.style.marginBottom = (-h) + 'px';
+			wrap.style.height = h + 'px';
+			grid.style.width = scroller.querySelector('.smt__grid').offsetWidth + 'px';
+			wrap.style.setProperty('--smt-sl', String(scroller.scrollLeft));
+			var origNav = root.querySelector('[data-smt-nav]');
+			if (cloneNav && origNav) {
+				cloneNav.hidden = origNav.hidden;
+			}
+			if (arrows[0] && prev) { arrows[0].disabled = prev.disabled; }
+			if (arrows[1] && next) { arrows[1].disabled = next.disabled; }
+			var rect = root.getBoundingClientRect();
+			if (rect.top < offset - 1 && rect.bottom > offset + h) {
+				root.setAttribute('data-stuck', '');
+			} else {
+				root.removeAttribute('data-stuck');
+			}
+		}
+		function queue() {
+			if (!queued) {
+				queued = true;
+				window.requestAnimationFrame(sync);
+			}
+		}
+		window.addEventListener('scroll', queue, { passive: true });
+		window.addEventListener('resize', queue);
+		scroller.addEventListener('scroll', queue, { passive: true });
+		if (window.ResizeObserver) {
+			new ResizeObserver(queue).observe(scroller);
+		}
+		sync();
 	}
 
 	function scan() {

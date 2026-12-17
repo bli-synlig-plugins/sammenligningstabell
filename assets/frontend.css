@@ -223,3 +223,22 @@
 @media (prefers-reduced-motion: reduce) {
 	.smt__chevron, .smt__fade { transition: none; }
 }
+
+/* Sticky header: a clone of the header row, pinned to the viewport by position: sticky.
+   (position: sticky on the original does not work inside the horizontal scroller.) */
+.smt .smt__sticky {
+	position: sticky;
+	top: var(--smt-sticky-top, 0px);
+	z-index: 20;
+	border-radius: 0;
+	background: transparent;
+	visibility: hidden;
+	pointer-events: none;
+}
+.smt[data-stuck] .smt__sticky { visibility: visible; pointer-events: auto; }
+.smt__sticky-grid {
+	display: grid;
+	grid-template-columns: minmax(var(--smt-label-w), min-content) repeat(var(--smt-n), minmax(var(--smt-col-w), min-content));
+	transform: translateX(calc(var(--smt-sl, 0) * -1px));
+}
+.smt__sticky .smt__corner { transform: translateX(calc(var(--smt-sl, 0) * 1px)); }
