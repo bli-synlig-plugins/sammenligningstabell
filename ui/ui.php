@@ -26,3 +26,4 @@ require_once __DIR__ . '/php/empty.php';
 require_once __DIR__ . '/php/switch.php';
 require_once __DIR__ . '/php/alert.php';
 require_once __DIR__ . '/php/toggle-group.php';
+require_once __DIR__ . '/php/media-field.php';

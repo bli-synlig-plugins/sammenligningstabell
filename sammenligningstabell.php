@@ -25,7 +25,6 @@ define( 'SMT_META', '_smt_table' );
 define( 'SMT_OPTION', 'smt_settings' );
 
 require_once SMT_PLUGIN_DIR . 'ui/ui.php';
-require_once SMT_PLUGIN_DIR . 'includes/class-smt-icons.php';
 require_once SMT_PLUGIN_DIR . 'includes/class-smt-settings.php';
 require_once SMT_PLUGIN_DIR . 'includes/class-smt-repository.php';
 require_once SMT_PLUGIN_DIR . 'includes/class-smt-plugin.php';

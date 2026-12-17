@@ -482,6 +482,30 @@
           "written": "6efca418ccada0bd6cdadc49e200d53b4d9dc9f2721d61039df458ec04a59226"
         }
       }
+    },
+    "media-field": {
+      "version": "2.2.0",
+      "status": "ok",
+      "files": {
+        "ui/php/media-field.php": {
+          "source": "blocks/media-field/media-field.php",
+          "from": "v1.5.0",
+          "upstream": "66fb88fca7982ae6656062dc1f1a264af03936ebdfba91450fdc149f12da5bc9",
+          "written": "abe67fe6473b583072a09ff213a2d514c93adce0ddd38908f6055da97b5b289a"
+        },
+        "ui/css/media-field.css": {
+          "source": "blocks/media-field/media-field.css",
+          "from": "v1.5.0",
+          "upstream": "5c0d3bf011d9ae92e75b4e177616930d92d5695922fecdda3160fdb5eb5bf110",
+          "written": "3e1b61a2801283c93d357039600abb8d163ead6311441deb610a58b65b2060f0"
+        },
+        "ui/js/media-field.js": {
+          "source": "blocks/media-field/media-field.js",
+          "from": "v1.5.0",
+          "upstream": "0d0e94afe5a2c06bca9373f6a2213d3b0216efd8eccb364a43f92fd739d1a9af",
+          "written": "9dc139eb01f86e2ddb550ae03d47b6bf5fee0f8c1f910dcf98cd7f990305999c"
+        }
+      }
     }
   },
   "lockfileVersion": 3

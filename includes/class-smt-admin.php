@@ -32,7 +32,7 @@ class SMT_Admin {
 						'fields' => array(
 							'id'    => 'text',
 							'label' => 'text',
-							'icon'  => 'text',
+							'image' => 'int',
 						),
 					),
 					'rows'   => array(
@@ -67,6 +67,7 @@ class SMT_Admin {
 			'radius'          => 'int',
 			'addon_label'     => 'text',
 			'empty_label'     => 'text',
+			'icon_white'      => 'bool',
 			'sr_check'        => 'text',
 			'sr_cross'        => 'text',
 			'visible_mobile'  => 'int',
@@ -122,6 +123,7 @@ class SMT_Admin {
 		if ( ! self::is_screen( $hook ) ) {
 			return;
 		}
+		wp_enqueue_media();
 		wp_enqueue_style( 'smt-admin', SMT_PLUGIN_URL . 'assets/admin.css', array( 'smtui-ui' ), SMT_VERSION );
 		wp_enqueue_script( 'smt-admin', SMT_PLUGIN_URL . 'assets/admin.js', array( 'smtui-ui' ), SMT_VERSION, true );
 		wp_localize_script(
@@ -318,10 +320,6 @@ class SMT_Admin {
 	}
 
 	private static function level_row( array $level, int $index, bool $template = false ): string {
-		$options = array( array( 'value' => '', 'label' => __( 'No icon', 'sammenligningstabell' ) ) );
-		foreach ( SMT_Icons::names() as $name ) {
-			$options[] = array( 'value' => $name, 'label' => $name );
-		}
 		return smtui_repeater_row(
 			array(
 				'title'    => $level['label'],
@@ -342,15 +340,22 @@ class SMT_Admin {
 			)
 			. smtui_field(
 				array(
-					'label'       => __( 'Icon', 'sammenligningstabell' ),
-					'description' => __( 'Shown above the name in the column header. Optional.', 'sammenligningstabell' ),
+					'label'       => __( 'Image', 'sammenligningstabell' ),
+					'description' => __( 'Shown above the name in the column header. Optional. Pick from the media library, for example an SVG or PNG icon.', 'sammenligningstabell' ),
 				),
-				smtui_select(
+				smtui_media_field(
 					array(
-						'name'       => 'levels[' . $index . '][icon]',
-						'value'      => $level['icon'],
-						'data_field' => 'icon',
-						'options'    => $options,
+						'name'       => 'levels[' . $index . '][image]',
+						'value'      => $level['image'] ? (string) $level['image'] : '',
+						'data_field' => 'image',
+						'labels'     => array(
+							'select'       => __( 'Choose image', 'sammenligningstabell' ),
+							'hint'         => __( 'From the media library', 'sammenligningstabell' ),
+							'replace'      => __( 'Replace', 'sammenligningstabell' ),
+							'remove'       => __( 'Remove', 'sammenligningstabell' ),
+							'frame_title'  => __( 'Choose image', 'sammenligningstabell' ),
+							'frame_button' => __( 'Use this image', 'sammenligningstabell' ),
+						),
 					)
 				)
 			)
@@ -427,7 +432,7 @@ class SMT_Admin {
 			$data_rows[] = self::data_row( $row, $i );
 		}
 
-		$blank_level = array( 'id' => '', 'label' => '', 'icon' => '' );
+		$blank_level = array( 'id' => '', 'label' => '', 'image' => 0 );
 		$blank_row   = array( 'id' => '', 'label' => '', 'description' => '', 'cells' => array() );
 
 		$main  = smtui_card(
@@ -689,6 +694,20 @@ class SMT_Admin {
 							'value'      => (string) $s['visible_desktop'],
 							'data_field' => 'visible_desktop',
 							'attrs'      => array( 'min' => '2', 'max' => '12' ),
+						)
+					)
+				)
+				. smtui_field(
+					array(
+						'label'       => __( 'White level images', 'sammenligningstabell' ),
+						'description' => __( 'Turns images in the level headers white, so dark icons stay visible on the colored header. Works with transparent PNG and SVG.', 'sammenligningstabell' ),
+					),
+					smtui_switch(
+						array(
+							'aria_label' => __( 'White level images', 'sammenligningstabell' ),
+							'name'       => 'icon_white',
+							'checked'    => ! empty( $s['icon_white'] ),
+							'data_field' => 'icon_white',
 						)
 					)
 				)

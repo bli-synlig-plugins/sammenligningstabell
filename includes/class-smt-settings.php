@@ -27,6 +27,7 @@ class SMT_Settings {
 			'color_cell_bg'     => '#e8f2f7',
 			'color_border'      => '#ffffff',
 			'color_line'        => '#ececec',
+			'icon_white'        => 1,
 			'radius'            => 0,
 			'addon_label'       => 'Tillägg',
 			'empty_label'       => '—',
@@ -71,6 +72,7 @@ class SMT_Settings {
 			$value       = isset( $raw[ $key ] ) ? smtui_color_input_sanitize( $raw[ $key ] ) : '';
 			$out[ $key ] = '' !== $value ? $value : $defaults[ $key ];
 		}
+		$out['icon_white']      = ! empty( $raw['icon_white'] ) ? 1 : 0;
 		$out['radius']          = isset( $raw['radius'] ) ? max( 0, min( 24, (int) $raw['radius'] ) ) : $defaults['radius'];
 		$out['addon_label']     = isset( $raw['addon_label'] ) ? sanitize_text_field( (string) $raw['addon_label'] ) : $defaults['addon_label'];
 		$out['empty_label']     = isset( $raw['empty_label'] ) ? sanitize_text_field( (string) $raw['empty_label'] ) : $defaults['empty_label'];

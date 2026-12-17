@@ -3,7 +3,7 @@
  * Reads and writes comparison tables.
  *
  * A table is a post of type smt_table. Levels and rows live in one meta value:
- *   levels: [ { id, label, icon } ]
+ *   levels: [ { id, label, image (attachment id, 0 = none) } ]
  *   rows:   [ { id, label, description (HTML), cells: { levelId: { t: check|cross|addon|text|empty, v: string } } } ]
  *
  * @package Sammenligningstabell
@@ -87,11 +87,11 @@ class SMT_Repository {
 				$lid = self::new_id( 'l' );
 			}
 			$ids[ $lid ] = true;
-			$icon        = isset( $level['icon'] ) ? (string) $level['icon'] : '';
+			$image       = isset( $level['image'] ) ? absint( $level['image'] ) : 0;
 			$levels[]    = array(
 				'id'    => $lid,
 				'label' => isset( $level['label'] ) ? (string) $level['label'] : '',
-				'icon'  => SMT_Icons::exists( $icon ) ? $icon : '',
+				'image' => $image,
 			);
 		}
 
@@ -187,7 +187,7 @@ class SMT_Repository {
 					array(
 						'id'    => self::new_id( 'l' ),
 						'label' => __( 'Level 1', 'sammenligningstabell' ),
-						'icon'  => '',
+						'image' => 0,
 					),
 				),
 				'rows'   => array(),

@@ -22,11 +22,11 @@ Shortcode og admin fungerer uten Flatsome.
 Menypunktet **Comparison tables** bruker komponenter fra [kodekassa-ui](https://ui.kodekassa.no).
 
 - Sidebar med alle tabeller, **New table**, og **Settings**.
-- **Levels**: kolonnene i tabellen, med rekkefølge og valgfritt Lucide-ikon over navnet.
+- **Levels**: kolonnene i tabellen, med rekkefølge og valgfritt bilde fra mediebiblioteket over navnet (media-field fra kodekassa-ui). PNG fungerer rett ut av boksen. SVG krever at WordPress tillater SVG-opplasting.
 - **Rows**: etikett, forklaring med rik tekst (fet, kursiv, liste, lenke) og en verdi per nivå:
   Check, Cross, Add-on, Text/price eller Empty. Prikkene i radhodet viser status og kan klikkes for å bytte.
 - **Duplicate table**, **Delete table** og en shortcode-boks.
-- **Settings**: farger (standardverdier fra watercircles.se), tekst for tillegg og tomme celler, skjermlesertekst for check/cross, antall synlige kolonner på mobil og desktop, og hjørneavrunding.
+- **Settings**: farger (standardverdier fra watercircles.se), tekst for tillegg og tomme celler, skjermlesertekst for check/cross, antall synlige kolonner på mobil og desktop, og hjørneavrunding og om nivåbilder skal bli hvite.
 
 ## Frontend
 
@@ -59,10 +59,8 @@ Struktur:
 
 ```
 sammenligningstabell.php        Plugin-header og oppstart
-includes/class-smt-*.php        Plugin, repository, settings, admin, frontend, UX Builder, ikoner
+includes/class-smt-*.php        Plugin, repository, settings, admin, frontend, UX Builder
 assets/admin.{css,js}           Cellemeny, statusprikker, rik tekst
 assets/frontend.{css,js}        Tabell, scroll og utvidbare rader
 ui/                             kodekassa-ui (generert, rediger ikke for hånd)
 ```
-
-Lucide-ikonene i `includes/class-smt-icons.php` er under ISC-lisens, se `includes/LICENSE-lucide`.
