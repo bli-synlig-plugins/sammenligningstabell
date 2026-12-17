@@ -28,8 +28,52 @@
 			}
 			var open = toggle.getAttribute('aria-expanded') === 'true';
 			toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
-			panel.hidden = open;
+			slide(panel, !open);
 		});
+
+		// Smooth open/close. Skipped for people who prefer reduced motion.
+		var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+		function slide(panel, show) {
+			if (panel._smtDone) {
+				panel._smtDone();
+			}
+			if (reduce && reduce.matches) {
+				panel.hidden = !show;
+				return;
+			}
+			var done = function () {
+				panel.removeEventListener('transitionend', onEnd);
+				clearTimeout(timer);
+				panel._smtDone = null;
+				panel.style.height = '';
+				panel.style.overflow = '';
+				panel.style.transition = '';
+				panel.hidden = !show;
+			};
+			var onEnd = function (e) {
+				if (e.target === panel && e.propertyName === 'height') {
+					done();
+				}
+			};
+			var timer;
+			panel._smtDone = done;
+			panel.style.overflow = 'hidden';
+			if (show) {
+				panel.hidden = false;
+				var h = panel.scrollHeight;
+				panel.style.height = '0px';
+				panel.offsetHeight; // reflow
+				panel.style.transition = 'height .25s ease';
+				panel.style.height = h + 'px';
+			} else {
+				panel.style.height = panel.offsetHeight + 'px';
+				panel.offsetHeight;
+				panel.style.transition = 'height .22s ease';
+				panel.style.height = '0px';
+			}
+			panel.addEventListener('transitionend', onEnd);
+			timer = setTimeout(done, 400);
+		}
 
 		function columnWidth() {
 			var head = scroller.querySelector('.smt__head');

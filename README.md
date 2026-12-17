@@ -2,7 +2,7 @@
 
 WordPress-plugin for sammenligningstabeller (forsikring m.m.) med nivåkolonner, utvidbare rader, horisontal scroll på smale skjermer, shortcode og Flatsome UX Builder-element.
 
-**Versjon:** 1.1.0 · **Forfatter:** Benjamin Pedersen
+**Versjon:** 1.2.0 · **Forfatter:** Benjamin Pedersen
 
 ## Krav
 
@@ -26,7 +26,7 @@ Menypunktet **Comparison tables** bruker komponenter fra [kodekassa-ui](https://
 - **Rows**: etikett, forklaring med rik tekst (fet, kursiv, liste, lenke) og en verdi per nivå:
   Check, Cross, Add-on, Text/price eller Empty. Prikkene i radhodet viser status og kan klikkes for å bytte.
 - **Duplicate table**, **Delete table** og en shortcode-boks.
-- **Settings**: farger (standardverdier fra watercircles.se), tekst for tillegg og tomme celler, skjermlesertekst for check/cross, antall synlige kolonner på mobil og desktop, og hjørneavrunding og om nivåbilder skal bli hvite.
+- **Settings**: farger (standardverdier er fargesett A, WCAG AA-kontrast), tekst for tillegg og tomme celler, skjermlesertekst for check/cross, antall synlige kolonner på mobil og desktop, og kantlinje under tabellhodet (av/på, farge og tykkelse), hjørneavrunding og om nivåbilder skal bli hvite.
 
 ## Frontend
 

@@ -51,7 +51,8 @@ class SMT_Frontend {
 			'--smt-text'        => $s['color_text'],
 			'--smt-label-bg'    => $s['color_label_bg'],
 			'--smt-cell-bg'     => $s['color_cell_bg'],
-						'--smt-line'        => $s['color_line'],
+			'--smt-line'        => $s['color_line'],
+			'--smt-head-border' => ! empty( $s['header_border'] ) ? (int) $s['header_border_width'] . 'px solid ' . $s['color_header_border'] : '0 solid transparent',
 			'--smt-radius'      => (int) $s['radius'] . 'px',
 			'--smt-n'           => (string) $levels,
 		);

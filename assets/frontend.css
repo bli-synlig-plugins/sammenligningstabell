@@ -45,6 +45,7 @@
 .smt__corner, .smt__head {
 	background: var(--smt-primary, #009ab2);
 	color: var(--smt-header-text, #fff);
+	border-bottom: var(--smt-head-border, 0 solid transparent);
 }
 .smt__corner {
 	position: sticky;
@@ -81,15 +82,15 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	/* 44x44 touch target; the visible circle is the inner 30px (content-box). */
+	/* 44x44 touch target and visible circle; size never changes on hover or focus. */
 	box-sizing: border-box;
 	width: 44px;
 	height: 44px;
-	padding: 7px;
+	min-width: 44px;
+	padding: 0;
 	margin: 0;
 	border: 0;
 	border-radius: 50%;
-	background-clip: content-box;
 	background: color-mix(in srgb, var(--smt-header-text, #fff) 18%, transparent);
 	color: var(--smt-header-text, #fff);
 	cursor: pointer;
@@ -97,7 +98,7 @@
 	min-height: 0;
 	box-shadow: none;
 }
-.smt__arrow:hover:not(:disabled) { background: color-mix(in srgb, var(--smt-header-text, #fff) 32%, transparent); background-clip: content-box; }
+.smt__arrow:hover:not(:disabled) { background: color-mix(in srgb, var(--smt-header-text, #fff) 32%, transparent) }
 .smt__arrow:focus-visible { outline: 2px solid var(--smt-header-text, #fff); outline-offset: 2px; }
 .smt__arrow:disabled { opacity: .4; cursor: default; }
 
