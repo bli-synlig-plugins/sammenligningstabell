@@ -198,7 +198,21 @@
 			root.style.setProperty('--smt-sticky-top', offset + 'px');
 			wrap.style.marginBottom = (-h) + 'px';
 			wrap.style.height = h + 'px';
-			grid.style.width = scroller.querySelector('.smt__grid').offsetWidth + 'px';
+			// Column widths are set by the widest cell in each column (rows included), so copy the real
+			// widths from the table instead of letting the clone size itself from the header alone.
+			var widths = [];
+			var total = 0;
+			for (var c = 0; c < headRow.children.length; c++) {
+				var w = headRow.children[c].getBoundingClientRect().width;
+				widths.push(w + 'px');
+				total += w;
+			}
+			var tpl = widths.join(' ');
+			if (grid.getAttribute('data-tpl') !== tpl) {
+				grid.setAttribute('data-tpl', tpl);
+				grid.style.gridTemplateColumns = tpl;
+			}
+			grid.style.width = total + 'px';
 			wrap.style.setProperty('--smt-sl', String(scroller.scrollLeft));
 			var origNav = root.querySelector('[data-smt-nav]');
 			if (cloneNav && origNav) {
@@ -221,9 +235,15 @@
 		}
 		window.addEventListener('scroll', queue, { passive: true });
 		window.addEventListener('resize', queue);
-		scroller.addEventListener('scroll', queue, { passive: true });
+		// Horizontal position is copied at once, so the clone never lags a frame behind the table.
+		scroller.addEventListener('scroll', function () {
+			wrap.style.setProperty('--smt-sl', String(scroller.scrollLeft));
+			queue();
+		}, { passive: true });
 		if (window.ResizeObserver) {
-			new ResizeObserver(queue).observe(scroller);
+			var ro = new ResizeObserver(queue);
+			ro.observe(scroller);
+			ro.observe(scroller.querySelector('.smt__grid'));
 		}
 		sync();
 	}
