@@ -68,6 +68,9 @@ class SMT_Admin {
 			'addon_label'     => 'text',
 			'empty_label'     => 'text',
 			'icon_white'      => 'bool',
+			'layout'              => 'text',
+			'tabs_card'           => 'bool',
+			'tabs_title'          => 'bool',
 			'sticky_header'       => 'bool',
 			'sticky_selector'     => 'text',
 			'header_border'       => 'bool',
@@ -712,6 +715,51 @@ class SMT_Admin {
 							'name'       => 'icon_white',
 							'checked'    => ! empty( $s['icon_white'] ),
 							'data_field' => 'icon_white',
+						)
+					)
+				)
+				. smtui_field(
+					array(
+						'label'       => __( 'Default layout', 'sammenligningstabell' ),
+						'description' => __( 'Scroll: a table with horizontal scrolling. Tabs: one tab per level, the rows show the chosen level. A single element can override this with layout="scroll" or layout="tabs".', 'sammenligningstabell' ),
+					),
+					smtui_select(
+						array(
+							'name'       => 'layout',
+							'value'      => (string) $s['layout'],
+							'data_field' => 'layout',
+							'options'    => array(
+								array( 'value' => 'scroll', 'label' => __( 'Scroll table', 'sammenligningstabell' ) ),
+								array( 'value' => 'tabs', 'label' => __( 'Tabs', 'sammenligningstabell' ) ),
+							),
+						)
+					)
+				)
+				. smtui_field(
+					array(
+						'label'       => __( 'Tabs: card box', 'sammenligningstabell' ),
+						'description' => __( 'Puts the tabs layout in a rounded box with a thin border and a soft shadow.', 'sammenligningstabell' ),
+					),
+					smtui_switch(
+						array(
+							'aria_label' => __( 'Tabs: card box', 'sammenligningstabell' ),
+							'name'       => 'tabs_card',
+							'checked'    => ! empty( $s['tabs_card'] ),
+							'data_field' => 'tabs_card',
+						)
+					)
+				)
+				. smtui_field(
+					array(
+						'label'       => __( 'Tabs: show table title', 'sammenligningstabell' ),
+						'description' => __( 'Shows the table title above the tabs. Can be hidden per element with title="hide".', 'sammenligningstabell' ),
+					),
+					smtui_switch(
+						array(
+							'aria_label' => __( 'Tabs: show table title', 'sammenligningstabell' ),
+							'name'       => 'tabs_title',
+							'checked'    => ! empty( $s['tabs_title'] ),
+							'data_field' => 'tabs_title',
 						)
 					)
 				)

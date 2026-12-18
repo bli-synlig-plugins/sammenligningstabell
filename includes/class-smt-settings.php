@@ -29,6 +29,9 @@ class SMT_Settings {
 			'color_header_border' => '#005663',
 			'header_border'     => 0,
 			'header_border_width' => 3,
+			'layout'           => 'scroll',
+			'tabs_card'        => 1,
+			'tabs_title'       => 1,
 			'sticky_header'    => 0,
 			'sticky_selector'  => 'header#header .header-wrapper',
 			'icon_white'        => 1,
@@ -76,6 +79,9 @@ class SMT_Settings {
 			$value       = isset( $raw[ $key ] ) ? smtui_color_input_sanitize( $raw[ $key ] ) : '';
 			$out[ $key ] = '' !== $value ? $value : $defaults[ $key ];
 		}
+		$out['layout']                = ( isset( $raw['layout'] ) && 'tabs' === $raw['layout'] ) ? 'tabs' : 'scroll';
+		$out['tabs_card']             = ! empty( $raw['tabs_card'] ) ? 1 : 0;
+		$out['tabs_title']            = ! empty( $raw['tabs_title'] ) ? 1 : 0;
 		$out['sticky_header']        = ! empty( $raw['sticky_header'] ) ? 1 : 0;
 		$out['sticky_selector']      = isset( $raw['sticky_selector'] ) ? trim( wp_strip_all_tags( (string) $raw['sticky_selector'] ) ) : $defaults['sticky_selector'];
 		$out['header_border']       = ! empty( $raw['header_border'] ) ? 1 : 0;

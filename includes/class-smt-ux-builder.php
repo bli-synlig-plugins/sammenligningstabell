@@ -40,6 +40,27 @@ class SMT_Ux_Builder {
 								'default'     => '',
 								'options'     => SMT_Repository::select_options(),
 							),
+							'layout' => array(
+								'type'        => 'select',
+								'heading'     => __( 'Layout', 'sammenligningstabell' ),
+								'description' => __( 'Overrides the default layout from Settings.', 'sammenligningstabell' ),
+								'default'     => '',
+								'options'     => array(
+									''       => __( 'Default (from Settings)', 'sammenligningstabell' ),
+									'scroll' => __( 'Scroll table', 'sammenligningstabell' ),
+									'tabs'   => __( 'Tabs', 'sammenligningstabell' ),
+								),
+							),
+							'title'  => array(
+								'type'        => 'select',
+								'heading'     => __( 'Title (tabs)', 'sammenligningstabell' ),
+								'default'     => '',
+								'options'     => array(
+									''     => __( 'Default (from Settings)', 'sammenligningstabell' ),
+									'show' => __( 'Show', 'sammenligningstabell' ),
+									'hide' => __( 'Hide', 'sammenligningstabell' ),
+								),
+							),
 						),
 					),
 					'advanced_options' => array(
