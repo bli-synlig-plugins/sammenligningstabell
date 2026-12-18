@@ -26,10 +26,18 @@ class SMT_Settings {
 			'color_label_bg'    => '#ffffff',
 			'color_cell_bg'     => '#ffffff',
 			'color_line'        => '#dfe6ea',
+			'color_tabs_card'   => '#ffffff',
+			'color_tabs_bar'    => '#edf1f3',
+			'color_tabs_text'   => '#262626',
+			'color_tabs_active' => '#ffffff',
+			'color_tabs_active_text' => '#262626',
+			'color_tabs_check'  => '#00778c',
+			'color_tabs_line'   => '#dfe6ea',
 			'color_header_border' => '#005663',
 			'header_border'     => 0,
 			'header_border_width' => 3,
 			'layout'           => 'scroll',
+			'layout_breakpoint' => 768,
 			'tabs_card'        => 1,
 			'tabs_title'       => 1,
 			'sticky_header'    => 0,
@@ -60,6 +68,13 @@ class SMT_Settings {
 			'color_label_bg'    => array( __( 'Label column background', 'sammenligningstabell' ), __( 'The first, fixed column.', 'sammenligningstabell' ) ),
 			'color_cell_bg'     => array( __( 'Cell background', 'sammenligningstabell' ), __( 'The level cells. White gives the cleanest look.', 'sammenligningstabell' ) ),
 			'color_header_border' => array( __( 'Header border', 'sammenligningstabell' ), __( 'Bottom border of the header, when enabled below.', 'sammenligningstabell' ) ),
+			'color_tabs_card'   => array( __( 'Tabs: card background', 'sammenligningstabell' ), __( 'The box around the tabs layout.', 'sammenligningstabell' ) ),
+			'color_tabs_bar'    => array( __( 'Tabs: tab bar', 'sammenligningstabell' ), __( 'Background behind the tabs.', 'sammenligningstabell' ) ),
+			'color_tabs_text'   => array( __( 'Tabs: tab text', 'sammenligningstabell' ), __( 'Text on the inactive tabs. Row labels use Body text.', 'sammenligningstabell' ) ),
+			'color_tabs_active' => array( __( 'Tabs: active tab', 'sammenligningstabell' ), __( 'Background of the chosen tab.', 'sammenligningstabell' ) ),
+			'color_tabs_active_text' => array( __( 'Tabs: active tab text', 'sammenligningstabell' ), __( 'Text on the chosen tab.', 'sammenligningstabell' ) ),
+			'color_tabs_check'  => array( __( 'Tabs: check', 'sammenligningstabell' ), __( 'Check mark and values in the rows.', 'sammenligningstabell' ) ),
+			'color_tabs_line'   => array( __( 'Tabs: dividers', 'sammenligningstabell' ), __( 'Row lines and the card border.', 'sammenligningstabell' ) ),
 			'color_line'        => array( __( 'Row divider', 'sammenligningstabell' ), __( 'The thin line between rows.', 'sammenligningstabell' ) ),
 		);
 	}
@@ -79,7 +94,8 @@ class SMT_Settings {
 			$value       = isset( $raw[ $key ] ) ? smtui_color_input_sanitize( $raw[ $key ] ) : '';
 			$out[ $key ] = '' !== $value ? $value : $defaults[ $key ];
 		}
-		$out['layout']                = ( isset( $raw['layout'] ) && 'tabs' === $raw['layout'] ) ? 'tabs' : 'scroll';
+		$out['layout']                = ( isset( $raw['layout'] ) && in_array( $raw['layout'], array( 'tabs', 'responsive' ), true ) ) ? $raw['layout'] : 'scroll';
+		$out['layout_breakpoint']     = isset( $raw['layout_breakpoint'] ) ? max( 320, min( 1600, (int) $raw['layout_breakpoint'] ) ) : $defaults['layout_breakpoint'];
 		$out['tabs_card']             = ! empty( $raw['tabs_card'] ) ? 1 : 0;
 		$out['tabs_title']            = ! empty( $raw['tabs_title'] ) ? 1 : 0;
 		$out['sticky_header']        = ! empty( $raw['sticky_header'] ) ? 1 : 0;

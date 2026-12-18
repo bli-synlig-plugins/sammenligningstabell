@@ -49,7 +49,14 @@ class SMT_Ux_Builder {
 									''       => __( 'Default (from Settings)', 'sammenligningstabell' ),
 									'scroll' => __( 'Scroll table', 'sammenligningstabell' ),
 									'tabs'   => __( 'Tabs', 'sammenligningstabell' ),
+									'responsive' => __( 'Tabs on small screens, scroll table on large', 'sammenligningstabell' ),
 								),
+							),
+							'breakpoint' => array(
+								'type'        => 'textfield',
+								'heading'     => __( 'Switch at screen width (px)', 'sammenligningstabell' ),
+								'description' => __( 'Responsive layout only. Empty uses the value from Settings.', 'sammenligningstabell' ),
+								'default'     => '',
 							),
 							'title'  => array(
 								'type'        => 'select',

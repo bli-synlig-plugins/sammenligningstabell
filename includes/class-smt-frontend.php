@@ -34,12 +34,13 @@ class SMT_Frontend {
 				'id'     => '',
 				'class'  => '',
 				'layout' => '',
+				'breakpoint' => '',
 				'title'  => '',
 			),
 			is_array( $atts ) ? $atts : array(),
 			'sammenligningstabell'
 		);
-		return self::render( (int) $atts['id'], (string) $atts['class'], (string) $atts['layout'], (string) $atts['title'] );
+		return self::render( (int) $atts['id'], (string) $atts['class'], (string) $atts['layout'], (string) $atts['title'], (int) $atts['breakpoint'] );
 	}
 
 	private static function style_vars( array $s, int $levels ): string {
@@ -54,6 +55,13 @@ class SMT_Frontend {
 			'--smt-label-bg'    => $s['color_label_bg'],
 			'--smt-cell-bg'     => $s['color_cell_bg'],
 			'--smt-line'        => $s['color_line'],
+			'--smt-tabs-card'   => $s['color_tabs_card'],
+			'--smt-tabs-bar'    => $s['color_tabs_bar'],
+			'--smt-tabs-text'   => $s['color_tabs_text'],
+			'--smt-tabs-active' => $s['color_tabs_active'],
+			'--smt-tabs-active-text' => $s['color_tabs_active_text'],
+			'--smt-tabs-check'  => $s['color_tabs_check'],
+			'--smt-tabs-line'   => $s['color_tabs_line'],
 			'--smt-head-border' => ! empty( $s['header_border'] ) ? (int) $s['header_border_width'] . 'px solid ' . $s['color_header_border'] : '0 solid transparent',
 			'--smt-radius'      => (int) $s['radius'] . 'px',
 			'--smt-n'           => (string) $levels,
@@ -90,7 +98,7 @@ class SMT_Frontend {
 		return '<svg class="smt-mark" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $d . '</svg>';
 	}
 
-	public static function render( int $id, string $extra_class = '', string $layout = '', string $title_mode = '' ): string {
+	public static function render( int $id, string $extra_class = '', string $layout = '', string $title_mode = '', int $breakpoint = 0 ): string {
 		if ( ! SMT_Repository::exists( $id ) ) {
 			return current_user_can( 'edit_posts' )
 				? '<p class="smt-notice">' . esc_html__( 'Comparison table: choose a table.', 'sammenligningstabell' ) . '</p>'
@@ -110,7 +118,18 @@ class SMT_Frontend {
 		wp_enqueue_script( 'smt-frontend' );
 		$h_assets = self::inline_assets();
 
-		$layout = in_array( $layout, array( 'scroll', 'tabs' ), true ) ? $layout : (string) $s['layout'];
+		$layout = in_array( $layout, array( 'scroll', 'tabs', 'responsive' ), true ) ? $layout : (string) $s['layout'];
+		if ( 'responsive' === $layout ) {
+			// Both versions are in the page; a media query shows the right one. One root element.
+			$bp   = $breakpoint >= 320 ? min( 1600, $breakpoint ) : (int) $s['layout_breakpoint'];
+			$sid  = 'smt-sw-' . wp_unique_id();
+			$css  = '@media (min-width:' . $bp . 'px){#' . $sid . ' .smt--tabs{display:none}}'
+				. '@media (max-width:' . ( $bp - 1 ) . 'px){#' . $sid . ' .smt:not(.smt--tabs){display:none}}';
+			return '<div class="smt-switch" id="' . esc_attr( $sid ) . '"><style>' . $css . '</style>'
+				. self::render( $id, $extra_class, 'scroll', $title_mode )
+				. self::render( $id, $extra_class, 'tabs', $title_mode )
+				. '</div>';
+		}
 		if ( 'tabs' === $layout ) {
 			$show_title = 'hide' === $title_mode ? false : ( 'show' === $title_mode || ! empty( $s['tabs_title'] ) );
 			return self::render_tabs( $data, $s, $uid, $title, $extra_class, $show_title, $h_assets );

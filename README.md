@@ -2,7 +2,7 @@
 
 WordPress-plugin for sammenligningstabeller (forsikring m.m.) med nivåkolonner, utvidbare rader, horisontal scroll på smale skjermer, shortcode og Flatsome UX Builder-element.
 
-**Versjon:** 1.4.0 · **Forfatter:** Benjamin Pedersen
+**Versjon:** 1.5.0 · **Forfatter:** Benjamin Pedersen
 
 ## Krav
 
@@ -72,3 +72,7 @@ Slå på «Sticky header» under Settings. Tabellhodet (med pilknappene) står d
 ## Tabs-variant
 
 Under Settings velger du «Default layout»: **Scroll table** (dagens tabell) eller **Tabs**. Ett enkelt element kan overstyre med `[sammenligningstabell id="4" layout="tabs"]` (eller `layout="scroll"`), og UX Builder-elementet har samme valg. Med tabs blir hvert nivå en tab, og radene viser verdien for valgt nivå, med samme avkrysning/kryss/Tillägg/tekst og utvidbare forklaringer. Tittelen vises over tabs (skjul med `title="hide"` eller i Settings), og hele boksen kan vises som kort med kantlinje og skygge («Tabs: card box»). Tilgjengelighet: tablist/tab/tabpanel, piltaster, Home og End, og første tab vises uten JavaScript. Mange nivåer gir en sidelengs scrollbar tabliste. Sticky header gjelder bare scroll-varianten.
+
+### Responsive layout og tabs-farger
+
+«Default layout» har også valget **Tabs on small screens, scroll table on large**. Brytpunktet (standard 768 px) settes i Settings, eller per element med `breakpoint="700"`: `[sammenligningstabell id="4" layout="responsive" breakpoint="700"]`. Begge variantene ligger i siden, og en media query viser riktig en. Tabs har egne fargevalg i kortet «Tabs colors» (kort, tablinje, tabtekst, aktiv tab og tekst, avkrysning og skillelinjer).
