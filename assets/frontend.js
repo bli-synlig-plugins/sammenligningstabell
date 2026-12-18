@@ -11,11 +11,134 @@
 	}
 	window.smtFrontendLoaded = true;
 
+	// Smooth open/close. Skipped for people who prefer reduced motion.
+	var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+	function slide(panel, show) {
+		if (panel._smtDone) {
+			panel._smtDone();
+		}
+		if (reduce && reduce.matches) {
+			panel.hidden = !show;
+			return;
+		}
+		var done = function () {
+			panel.removeEventListener('transitionend', onEnd);
+			clearTimeout(timer);
+			panel._smtDone = null;
+			panel.style.height = '';
+			panel.style.overflow = '';
+			panel.style.transition = '';
+			panel.hidden = !show;
+		};
+		var onEnd = function (e) {
+			if (e.target === panel && e.propertyName === 'height') {
+				done();
+			}
+		};
+		var timer;
+		panel._smtDone = done;
+		panel.style.overflow = 'hidden';
+		if (show) {
+			panel.hidden = false;
+			var h = panel.scrollHeight;
+			panel.style.height = '0px';
+			panel.offsetHeight; // reflow
+			panel.style.transition = 'height .25s ease';
+			panel.style.height = h + 'px';
+		} else {
+			panel.style.height = panel.offsetHeight + 'px';
+			panel.offsetHeight;
+			panel.style.transition = 'height .22s ease';
+			panel.style.height = '0px';
+		}
+		panel.addEventListener('transitionend', onEnd);
+		timer = setTimeout(done, 400);
+	}
+
+	// Tabs layout: roving tabindex, arrow keys, Home/End, panels switch with a short fade.
+	function initTabs(root) {
+		var tabs = [].slice.call(root.querySelectorAll('[role="tab"]'));
+		var list = root.querySelector('[role="tablist"]');
+
+		function panelOf(tab) {
+			return document.getElementById(tab.getAttribute('aria-controls'));
+		}
+
+		function select(tab, focus) {
+			tabs.forEach(function (t) {
+				var on = t === tab;
+				t.setAttribute('aria-selected', on ? 'true' : 'false');
+				t.tabIndex = on ? 0 : -1;
+				var panel = panelOf(t);
+				if (panel) {
+					if (on && panel.hidden) {
+						panel.hidden = false;
+						if (!(reduce && reduce.matches)) {
+							panel.classList.remove('is-entering');
+							panel.offsetWidth; // restart the animation
+							panel.classList.add('is-entering');
+						}
+					} else if (!on) {
+						panel.hidden = true;
+						panel.classList.remove('is-entering');
+					}
+				}
+			});
+			if (focus) {
+				tab.focus();
+			}
+			// Keep the chosen tab inside the visible part of a scrolling tab list.
+			if (list && list.scrollWidth > list.clientWidth) {
+				var left = tab.offsetLeft - 8;
+				var right = tab.offsetLeft + tab.offsetWidth + 8;
+				if (left < list.scrollLeft) {
+					list.scrollLeft = left;
+				} else if (right > list.scrollLeft + list.clientWidth) {
+					list.scrollLeft = right - list.clientWidth;
+				}
+			}
+		}
+
+		tabs.forEach(function (tab, index) {
+			tab.addEventListener('click', function () { select(tab, false); });
+			tab.addEventListener('keydown', function (event) {
+				var target = null;
+				if (event.key === 'ArrowRight') { target = tabs[(index + 1) % tabs.length]; }
+				else if (event.key === 'ArrowLeft') { target = tabs[(index - 1 + tabs.length) % tabs.length]; }
+				else if (event.key === 'Home') { target = tabs[0]; }
+				else if (event.key === 'End') { target = tabs[tabs.length - 1]; }
+				if (target) {
+					event.preventDefault();
+					select(target, true);
+				}
+			});
+		});
+
+		root.addEventListener('click', function (event) {
+			var toggle = event.target.closest('.smt-tabs__toggle[aria-controls]');
+			if (!toggle || !root.contains(toggle)) {
+				return;
+			}
+			var more = document.getElementById(toggle.getAttribute('aria-controls'));
+			if (!more) {
+				return;
+			}
+			var open = toggle.getAttribute('aria-expanded') === 'true';
+			toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+			slide(more, !open);
+		});
+	}
+
 	function init(root) {
 		if (root.getAttribute('data-smt-ready')) {
 			return;
 		}
 		root.setAttribute('data-smt-ready', '1');
+
+		if (root.hasAttribute('data-smt-tabs')) {
+			initTabs(root);
+			return;
+		}
 
 		var scroller = root.querySelector('[data-smt-scroller]');
 		var nav = root.querySelector('[data-smt-nav]');
@@ -40,49 +163,7 @@
 			slide(panel, !open);
 		});
 
-		// Smooth open/close. Skipped for people who prefer reduced motion.
-		var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-		function slide(panel, show) {
-			if (panel._smtDone) {
-				panel._smtDone();
-			}
-			if (reduce && reduce.matches) {
-				panel.hidden = !show;
-				return;
-			}
-			var done = function () {
-				panel.removeEventListener('transitionend', onEnd);
-				clearTimeout(timer);
-				panel._smtDone = null;
-				panel.style.height = '';
-				panel.style.overflow = '';
-				panel.style.transition = '';
-				panel.hidden = !show;
-			};
-			var onEnd = function (e) {
-				if (e.target === panel && e.propertyName === 'height') {
-					done();
-				}
-			};
-			var timer;
-			panel._smtDone = done;
-			panel.style.overflow = 'hidden';
-			if (show) {
-				panel.hidden = false;
-				var h = panel.scrollHeight;
-				panel.style.height = '0px';
-				panel.offsetHeight; // reflow
-				panel.style.transition = 'height .25s ease';
-				panel.style.height = h + 'px';
-			} else {
-				panel.style.height = panel.offsetHeight + 'px';
-				panel.offsetHeight;
-				panel.style.transition = 'height .22s ease';
-				panel.style.height = '0px';
-			}
-			panel.addEventListener('transitionend', onEnd);
-			timer = setTimeout(done, 400);
-		}
+
 
 		function columnWidth() {
 			var head = scroller.querySelector('.smt__head');

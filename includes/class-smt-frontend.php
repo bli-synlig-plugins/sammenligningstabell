@@ -31,13 +31,17 @@ class SMT_Frontend {
 	public static function shortcode( $atts ): string {
 		$atts = shortcode_atts(
 			array(
-				'id'    => '',
-				'class' => '',
+				'id'     => '',
+				'class'  => '',
+				'layout' => '',
+				'breakpoint' => '',
+				'tabbar' => '',
+				'title'  => '',
 			),
 			is_array( $atts ) ? $atts : array(),
 			'sammenligningstabell'
 		);
-		return self::render( (int) $atts['id'], (string) $atts['class'] );
+		return self::render( (int) $atts['id'], (string) $atts['class'], (string) $atts['layout'], (string) $atts['title'], (int) $atts['breakpoint'], (string) $atts['tabbar'] );
 	}
 
 	private static function style_vars( array $s, int $levels ): string {
@@ -52,6 +56,13 @@ class SMT_Frontend {
 			'--smt-label-bg'    => $s['color_label_bg'],
 			'--smt-cell-bg'     => $s['color_cell_bg'],
 			'--smt-line'        => $s['color_line'],
+			'--smt-tabs-card'   => $s['color_tabs_card'],
+			'--smt-tabs-bar'    => $s['color_tabs_bar'],
+			'--smt-tabs-text'   => $s['color_tabs_text'],
+			'--smt-tabs-active' => $s['color_tabs_active'],
+			'--smt-tabs-active-text' => $s['color_tabs_active_text'],
+			'--smt-tabs-check'  => $s['color_tabs_check'],
+			'--smt-tabs-line'   => $s['color_tabs_line'],
 			'--smt-head-border' => ! empty( $s['header_border'] ) ? (int) $s['header_border_width'] . 'px solid ' . $s['color_header_border'] : '0 solid transparent',
 			'--smt-radius'      => (int) $s['radius'] . 'px',
 			'--smt-n'           => (string) $levels,
@@ -88,7 +99,7 @@ class SMT_Frontend {
 		return '<svg class="smt-mark" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $d . '</svg>';
 	}
 
-	public static function render( int $id, string $extra_class = '' ): string {
+	public static function render( int $id, string $extra_class = '', string $layout = '', string $title_mode = '', int $breakpoint = 0, string $tabbar = '' ): string {
 		if ( ! SMT_Repository::exists( $id ) ) {
 			return current_user_can( 'edit_posts' )
 				? '<p class="smt-notice">' . esc_html__( 'Comparison table: choose a table.', 'sammenligningstabell' ) . '</p>'
@@ -107,6 +118,24 @@ class SMT_Frontend {
 		wp_enqueue_style( 'smt-frontend' );
 		wp_enqueue_script( 'smt-frontend' );
 		$h_assets = self::inline_assets();
+
+		$layout = in_array( $layout, array( 'scroll', 'tabs', 'responsive' ), true ) ? $layout : (string) $s['layout'];
+		if ( 'responsive' === $layout ) {
+			// Both versions are in the page; a media query shows the right one. One root element.
+			$bp   = $breakpoint >= 320 ? min( 1600, $breakpoint ) : (int) $s['layout_breakpoint'];
+			$sid  = 'smt-sw-' . wp_unique_id();
+			$css  = '@media (min-width:' . $bp . 'px){#' . $sid . ' .smt--tabs{display:none}}'
+				. '@media (max-width:' . ( $bp - 1 ) . 'px){#' . $sid . ' .smt:not(.smt--tabs){display:none}}';
+			return '<div class="smt-switch" id="' . esc_attr( $sid ) . '"><style>' . $css . '</style>'
+				. self::render( $id, $extra_class, 'scroll', $title_mode )
+				. self::render( $id, $extra_class, 'tabs', $title_mode, 0, $tabbar )
+				. '</div>';
+		}
+		if ( 'tabs' === $layout ) {
+			$show_title = 'hide' === $title_mode ? false : ( 'show' === $title_mode || ! empty( $s['tabs_title'] ) );
+			$wrap = 'wrap' === $tabbar || ( 'scroll' !== $tabbar && 'wrap' === $s['tabs_overflow'] );
+			return self::render_tabs( $data, $s, $uid, $title, $extra_class . ( $wrap ? ' smt--tabs-wrap' : '' ), $show_title, $h_assets );
+		}
 
 		$classes = trim( 'smt ' . ( ! empty( $s['icon_white'] ) ? 'smt--white-icons ' : '' ) . $extra_class );
 		// One single root element: UX Builder's preview needs that, or it stacks old and new output.
@@ -165,6 +194,59 @@ class SMT_Frontend {
 	}
 
 	/**
+	 * Tabs layout: one tab per level, the rows show the chosen level. Every level has its own panel in
+	 * the HTML (only the first is visible), so it also works without JavaScript.
+	 */
+	private static function render_tabs( array $data, array $s, string $uid, string $title, string $extra_class, bool $show_title, string $h_assets ): string {
+		$levels  = $data['levels'];
+		$classes = trim( 'smt smt--tabs ' . ( ! empty( $s['tabs_card'] ) ? 'smt--card ' : '' ) . $extra_class );
+		$h       = '<div class="' . esc_attr( $classes ) . '" style="' . esc_attr( self::style_vars( $s, count( $levels ) ) ) . '" data-smt-table data-smt-tabs>' . $h_assets;
+		$h      .= '<div class="smt-tabs">';
+		if ( $show_title && '' !== $title ) {
+			$h .= '<h3 class="smt-tabs__title">' . esc_html( $title ) . '</h3>';
+		}
+		$h .= '<div class="smt-tabs__list" role="tablist" aria-label="' . esc_attr( $title ) . '">';
+		foreach ( $levels as $li => $level ) {
+			$tab_id   = $uid . '-t' . $li;
+			$panel_id = $uid . '-tp' . $li;
+			$h       .= '<button type="button" class="smt-tabs__tab" role="tab" id="' . esc_attr( $tab_id ) . '" aria-selected="' . ( 0 === $li ? 'true' : 'false' ) . '" aria-controls="' . esc_attr( $panel_id ) . '"' . ( 0 === $li ? '' : ' tabindex="-1"' ) . '>';
+			$h       .= self::level_image( (int) $level['image'], 'smt-tabs__icon', 20 );
+			$h       .= '<span class="smt-tabs__tab-label">' . esc_html( $level['label'] ) . '</span></button>';
+		}
+		$h .= '</div>';
+
+		foreach ( $levels as $li => $level ) {
+			$tab_id   = $uid . '-t' . $li;
+			$panel_id = $uid . '-tp' . $li;
+			$h       .= '<div class="smt-tabs__panel" role="tabpanel" id="' . esc_attr( $panel_id ) . '" aria-labelledby="' . esc_attr( $tab_id ) . '"' . ( 0 === $li ? '' : ' hidden' ) . '>';
+			foreach ( $data['rows'] as $i => $row ) {
+				$has_desc = '' !== trim( wp_strip_all_tags( $row['description'] ) );
+				$btn_id   = $uid . '-l' . $li . 'b' . $i;
+				$more_id  = $uid . '-l' . $li . 'p' . $i;
+				$cell     = $row['cells'][ $level['id'] ] ?? array( 't' => 'empty', 'v' => '' );
+				$h       .= '<div class="smt-tabs__item"><div class="smt-tabs__row">';
+				if ( $has_desc ) {
+					$h .= '<button type="button" class="smt-tabs__toggle" id="' . esc_attr( $btn_id ) . '" aria-expanded="false" aria-controls="' . esc_attr( $more_id ) . '">';
+					$h .= '<span class="smt-tabs__label">' . esc_html( $row['label'] ) . '</span>';
+					$h .= '<svg class="smt__chevron" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg>';
+					$h .= '</button>';
+				} else {
+					$h .= '<span class="smt-tabs__toggle smt-tabs__toggle--plain"><span class="smt-tabs__label">' . esc_html( $row['label'] ) . '</span></span>';
+				}
+				$h .= '<span class="smt-tabs__value">' . self::cell( $cell, $s ) . '</span></div>';
+				if ( $has_desc ) {
+					$h .= '<div class="smt-tabs__more" id="' . esc_attr( $more_id ) . '" role="region" aria-labelledby="' . esc_attr( $btn_id ) . '" hidden>';
+					$h .= '<div class="smt__panel-inner">' . wp_kses_post( wpautop( $row['description'] ) ) . '</div></div>';
+				}
+				$h .= '</div>';
+			}
+			$h .= '</div>';
+		}
+		$h .= '</div></div>';
+		return $h;
+	}
+
+	/**
 	 * UX Builder renders the element through its own request, where enqueued assets are never printed.
 	 * Print the stylesheet and script next to the table, once per request.
 	 */
@@ -189,7 +271,7 @@ class SMT_Frontend {
 	/**
 	 * The level's picture from the media library. Decorative: the name is next to it.
 	 */
-	private static function level_image( int $id ): string {
+	private static function level_image( int $id, string $class = 'smt__head-icon', int $size = 28 ): string {
 		if ( $id <= 0 ) {
 			return '';
 		}
@@ -197,7 +279,7 @@ class SMT_Frontend {
 		if ( ! $url ) {
 			return '';
 		}
-		return '<img class="smt__head-icon" src="' . esc_url( $url ) . '" alt="" width="28" height="28" loading="lazy" decoding="async" />';
+		return '<img class="' . esc_attr( $class ) . '" src="' . esc_url( $url ) . '" alt="" width="' . $size . '" height="' . $size . '" loading="lazy" decoding="async" />';
 	}
 
 	private static function arrow( string $dir ): string {

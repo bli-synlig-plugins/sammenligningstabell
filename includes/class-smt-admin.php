@@ -68,6 +68,11 @@ class SMT_Admin {
 			'addon_label'     => 'text',
 			'empty_label'     => 'text',
 			'icon_white'      => 'bool',
+			'layout'              => 'text',
+			'layout_breakpoint'   => 'int',
+			'tabs_overflow'       => 'text',
+			'tabs_card'           => 'bool',
+			'tabs_title'          => 'bool',
 			'sticky_header'       => 'bool',
 			'sticky_selector'     => 'text',
 			'header_border'       => 'bool',
@@ -578,8 +583,9 @@ class SMT_Admin {
 		$cards = '';
 
 		$color_html = '';
+		$tabs_html  = '';
 		foreach ( SMT_Settings::color_fields() as $key => $meta ) {
-			$color_html .= smtui_field(
+			$field = smtui_field(
 				array(
 					'label'       => $meta[0],
 					'description' => $meta[1],
@@ -599,6 +605,11 @@ class SMT_Admin {
 					)
 				)
 			);
+			if ( 0 === strpos( $key, 'color_tabs_' ) ) {
+				$tabs_html .= $field;
+			} else {
+				$color_html .= $field;
+			}
 		}
 		$cards .= smtui_card(
 			array(),
@@ -608,6 +619,15 @@ class SMT_Admin {
 					'description' => __( 'Defaults match watercircles.se. Empty fields go back to the default.', 'sammenligningstabell' ),
 				)
 			) . smtui_card_content( array( 'class' => 'smt-settings-grid' ), $color_html )
+		);
+		$cards .= smtui_card(
+			array(),
+			smtui_card_header(
+				array(
+					'title'       => __( 'Tabs colors', 'sammenligningstabell' ),
+					'description' => __( 'Colors for the tabs layout. Empty fields go back to the default.', 'sammenligningstabell' ),
+				)
+			) . smtui_card_content( array( 'class' => 'smt-settings-grid' ), $tabs_html )
 		);
 
 		$cards .= smtui_card(
@@ -712,6 +732,84 @@ class SMT_Admin {
 							'name'       => 'icon_white',
 							'checked'    => ! empty( $s['icon_white'] ),
 							'data_field' => 'icon_white',
+						)
+					)
+				)
+				. smtui_field(
+					array(
+						'label'       => __( 'Default layout', 'sammenligningstabell' ),
+						'description' => __( 'Scroll: a table with horizontal scrolling. Tabs: one tab per level, the rows show the chosen level. A single element can override this with layout="scroll", "tabs" or "responsive".', 'sammenligningstabell' ),
+					),
+					smtui_select(
+						array(
+							'name'       => 'layout',
+							'value'      => (string) $s['layout'],
+							'data_field' => 'layout',
+							'options'    => array(
+								array( 'value' => 'scroll', 'label' => __( 'Scroll table', 'sammenligningstabell' ) ),
+								array( 'value' => 'tabs', 'label' => __( 'Tabs', 'sammenligningstabell' ) ),
+								array( 'value' => 'responsive', 'label' => __( 'Tabs on small screens, scroll table on large', 'sammenligningstabell' ) ),
+							),
+						)
+					)
+				)
+				. smtui_field(
+					array(
+						'label'       => __( 'Switch at screen width (px)', 'sammenligningstabell' ),
+						'description' => __( 'Used by the responsive layout: narrower screens get tabs, wider screens get the scroll table. Can be set per element with breakpoint="…".', 'sammenligningstabell' ),
+					),
+					smtui_input(
+						array(
+							'type'       => 'number',
+							'name'       => 'layout_breakpoint',
+							'value'      => (string) $s['layout_breakpoint'],
+							'data_field' => 'layout_breakpoint',
+							'attrs'      => array( 'min' => '320', 'max' => '1600' ),
+						)
+					)
+				)
+				. smtui_field(
+					array(
+						'label'       => __( 'Tabs: when they do not fit', 'sammenligningstabell' ),
+						'description' => __( 'Scroll: the tab bar scrolls sideways. Wrap: the tabs break onto several lines. Per element: tabbar="scroll" or tabbar="wrap".', 'sammenligningstabell' ),
+					),
+					smtui_select(
+						array(
+							'name'       => 'tabs_overflow',
+							'value'      => (string) $s['tabs_overflow'],
+							'data_field' => 'tabs_overflow',
+							'options'    => array(
+								array( 'value' => 'scroll', 'label' => __( 'Scroll sideways', 'sammenligningstabell' ) ),
+								array( 'value' => 'wrap', 'label' => __( 'Wrap onto several lines', 'sammenligningstabell' ) ),
+							),
+						)
+					)
+				)
+				. smtui_field(
+					array(
+						'label'       => __( 'Tabs: card box', 'sammenligningstabell' ),
+						'description' => __( 'Puts the tabs layout in a rounded box with a thin border and a soft shadow.', 'sammenligningstabell' ),
+					),
+					smtui_switch(
+						array(
+							'aria_label' => __( 'Tabs: card box', 'sammenligningstabell' ),
+							'name'       => 'tabs_card',
+							'checked'    => ! empty( $s['tabs_card'] ),
+							'data_field' => 'tabs_card',
+						)
+					)
+				)
+				. smtui_field(
+					array(
+						'label'       => __( 'Tabs: show table title', 'sammenligningstabell' ),
+						'description' => __( 'Shows the table title above the tabs. Can be hidden per element with title="hide".', 'sammenligningstabell' ),
+					),
+					smtui_switch(
+						array(
+							'aria_label' => __( 'Tabs: show table title', 'sammenligningstabell' ),
+							'name'       => 'tabs_title',
+							'checked'    => ! empty( $s['tabs_title'] ),
+							'data_field' => 'tabs_title',
 						)
 					)
 				)
