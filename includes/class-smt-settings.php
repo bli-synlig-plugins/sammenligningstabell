@@ -38,6 +38,7 @@ class SMT_Settings {
 			'header_border_width' => 3,
 			'layout'           => 'scroll',
 			'layout_breakpoint' => 768,
+			'tabs_overflow'    => 'scroll',
 			'tabs_card'        => 1,
 			'tabs_title'       => 1,
 			'sticky_header'    => 0,
@@ -95,6 +96,7 @@ class SMT_Settings {
 			$out[ $key ] = '' !== $value ? $value : $defaults[ $key ];
 		}
 		$out['layout']                = ( isset( $raw['layout'] ) && in_array( $raw['layout'], array( 'tabs', 'responsive' ), true ) ) ? $raw['layout'] : 'scroll';
+		$out['tabs_overflow']          = ( isset( $raw['tabs_overflow'] ) && 'wrap' === $raw['tabs_overflow'] ) ? 'wrap' : 'scroll';
 		$out['layout_breakpoint']     = isset( $raw['layout_breakpoint'] ) ? max( 320, min( 1600, (int) $raw['layout_breakpoint'] ) ) : $defaults['layout_breakpoint'];
 		$out['tabs_card']             = ! empty( $raw['tabs_card'] ) ? 1 : 0;
 		$out['tabs_title']            = ! empty( $raw['tabs_title'] ) ? 1 : 0;

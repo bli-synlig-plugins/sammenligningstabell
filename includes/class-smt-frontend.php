@@ -35,12 +35,13 @@ class SMT_Frontend {
 				'class'  => '',
 				'layout' => '',
 				'breakpoint' => '',
+				'tabbar' => '',
 				'title'  => '',
 			),
 			is_array( $atts ) ? $atts : array(),
 			'sammenligningstabell'
 		);
-		return self::render( (int) $atts['id'], (string) $atts['class'], (string) $atts['layout'], (string) $atts['title'], (int) $atts['breakpoint'] );
+		return self::render( (int) $atts['id'], (string) $atts['class'], (string) $atts['layout'], (string) $atts['title'], (int) $atts['breakpoint'], (string) $atts['tabbar'] );
 	}
 
 	private static function style_vars( array $s, int $levels ): string {
@@ -98,7 +99,7 @@ class SMT_Frontend {
 		return '<svg class="smt-mark" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $d . '</svg>';
 	}
 
-	public static function render( int $id, string $extra_class = '', string $layout = '', string $title_mode = '', int $breakpoint = 0 ): string {
+	public static function render( int $id, string $extra_class = '', string $layout = '', string $title_mode = '', int $breakpoint = 0, string $tabbar = '' ): string {
 		if ( ! SMT_Repository::exists( $id ) ) {
 			return current_user_can( 'edit_posts' )
 				? '<p class="smt-notice">' . esc_html__( 'Comparison table: choose a table.', 'sammenligningstabell' ) . '</p>'
@@ -127,12 +128,13 @@ class SMT_Frontend {
 				. '@media (max-width:' . ( $bp - 1 ) . 'px){#' . $sid . ' .smt:not(.smt--tabs){display:none}}';
 			return '<div class="smt-switch" id="' . esc_attr( $sid ) . '"><style>' . $css . '</style>'
 				. self::render( $id, $extra_class, 'scroll', $title_mode )
-				. self::render( $id, $extra_class, 'tabs', $title_mode )
+				. self::render( $id, $extra_class, 'tabs', $title_mode, 0, $tabbar )
 				. '</div>';
 		}
 		if ( 'tabs' === $layout ) {
 			$show_title = 'hide' === $title_mode ? false : ( 'show' === $title_mode || ! empty( $s['tabs_title'] ) );
-			return self::render_tabs( $data, $s, $uid, $title, $extra_class, $show_title, $h_assets );
+			$wrap = 'wrap' === $tabbar || ( 'scroll' !== $tabbar && 'wrap' === $s['tabs_overflow'] );
+			return self::render_tabs( $data, $s, $uid, $title, $extra_class . ( $wrap ? ' smt--tabs-wrap' : '' ), $show_title, $h_assets );
 		}
 
 		$classes = trim( 'smt ' . ( ! empty( $s['icon_white'] ) ? 'smt--white-icons ' : '' ) . $extra_class );

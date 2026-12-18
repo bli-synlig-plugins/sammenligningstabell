@@ -2,7 +2,7 @@
 
 WordPress-plugin for sammenligningstabeller (forsikring m.m.) med nivåkolonner, utvidbare rader, horisontal scroll på smale skjermer, shortcode og Flatsome UX Builder-element.
 
-**Versjon:** 1.5.0 · **Forfatter:** Benjamin Pedersen
+**Versjon:** 1.5.1 · **Forfatter:** Benjamin Pedersen
 
 ## Krav
 
@@ -76,3 +76,7 @@ Under Settings velger du «Default layout»: **Scroll table** (dagens tabell) el
 ### Responsive layout og tabs-farger
 
 «Default layout» har også valget **Tabs on small screens, scroll table on large**. Brytpunktet (standard 768 px) settes i Settings, eller per element med `breakpoint="700"`: `[sammenligningstabell id="4" layout="responsive" breakpoint="700"]`. Begge variantene ligger i siden, og en media query viser riktig en. Tabs har egne fargevalg i kortet «Tabs colors» (kort, tablinje, tabtekst, aktiv tab og tekst, avkrysning og skillelinjer).
+
+### Tab-baren når tabsene ikke får plass
+
+Under Settings («Tabs: when they do not fit») velger du om tab-baren **scroller sidelengs** eller **wrapper til flere linjer**. Per element: `tabbar="scroll"` eller `tabbar="wrap"` (også i UX Builder).

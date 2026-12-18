@@ -70,6 +70,7 @@ class SMT_Admin {
 			'icon_white'      => 'bool',
 			'layout'              => 'text',
 			'layout_breakpoint'   => 'int',
+			'tabs_overflow'       => 'text',
 			'tabs_card'           => 'bool',
 			'tabs_title'          => 'bool',
 			'sticky_header'       => 'bool',
@@ -764,6 +765,23 @@ class SMT_Admin {
 							'value'      => (string) $s['layout_breakpoint'],
 							'data_field' => 'layout_breakpoint',
 							'attrs'      => array( 'min' => '320', 'max' => '1600' ),
+						)
+					)
+				)
+				. smtui_field(
+					array(
+						'label'       => __( 'Tabs: when they do not fit', 'sammenligningstabell' ),
+						'description' => __( 'Scroll: the tab bar scrolls sideways. Wrap: the tabs break onto several lines. Per element: tabbar="scroll" or tabbar="wrap".', 'sammenligningstabell' ),
+					),
+					smtui_select(
+						array(
+							'name'       => 'tabs_overflow',
+							'value'      => (string) $s['tabs_overflow'],
+							'data_field' => 'tabs_overflow',
+							'options'    => array(
+								array( 'value' => 'scroll', 'label' => __( 'Scroll sideways', 'sammenligningstabell' ) ),
+								array( 'value' => 'wrap', 'label' => __( 'Wrap onto several lines', 'sammenligningstabell' ) ),
+							),
 						)
 					)
 				)

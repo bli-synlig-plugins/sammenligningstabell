@@ -58,6 +58,17 @@ class SMT_Ux_Builder {
 								'description' => __( 'Responsive layout only. Empty uses the value from Settings.', 'sammenligningstabell' ),
 								'default'     => '',
 							),
+							'tabbar' => array(
+								'type'        => 'select',
+								'heading'     => __( 'Tab bar (tabs)', 'sammenligningstabell' ),
+								'description' => __( 'What the tab bar does when the tabs do not fit.', 'sammenligningstabell' ),
+								'default'     => '',
+								'options'     => array(
+									''       => __( 'Default (from Settings)', 'sammenligningstabell' ),
+									'scroll' => __( 'Scroll sideways', 'sammenligningstabell' ),
+									'wrap'   => __( 'Wrap onto several lines', 'sammenligningstabell' ),
+								),
+							),
 							'title'  => array(
 								'type'        => 'select',
 								'heading'     => __( 'Title (tabs)', 'sammenligningstabell' ),

@@ -345,6 +345,9 @@
 .smt-tabs__value .smt-mark { width: 22px; height: 22px; }
 .smt-tabs__more { overflow: hidden; }
 .smt-tabs__more .smt__panel-inner { padding: 0 0 8px; }
+/* Wrap: the tabs break onto several lines instead of scrolling sideways. */
+.smt--tabs-wrap .smt-tabs__list { display: flex; flex-wrap: wrap; overflow: visible; }
+.smt--tabs-wrap .smt-tabs__tab { flex: 1 1 auto; }
 @media (prefers-reduced-motion: reduce) {
 	.smt-tabs__panel.is-entering { animation: none; }
 	.smt-tabs__tab { transition: none; }
